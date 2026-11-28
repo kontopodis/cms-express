@@ -1,6 +1,6 @@
 import {expect} from "chai"
-import articleService from "../admin/articles/use-cases/index.js"
-import modules from "../admin/modules/index.js"
+import articleService from "../../admin/articles/use-cases/index.js"
+import modules from "../../admin/modules/index.js"
 const validArticle={
     id:modules.createId(),
     authorId:modules.createId(),
@@ -40,7 +40,7 @@ const invalidArticle={
         it("Should update an article ",async ()=>{
             validArticle.content = "Updated article"
             const res = await articleService.updateArticle(validArticle)
-            expect(res.statusCode).to.be.equal(201)
+            expect(res.statusCode).to.be.equal(200)
         })
         it("Should give an article by id", async ()=>{
             const res = await articleService.getArticleById(validArticle.id)

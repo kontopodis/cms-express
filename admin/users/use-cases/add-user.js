@@ -21,7 +21,7 @@ const makeAddUser = ({userDB}) => {
         let res = await db.addUser(user);
  
         if (res.changes === 1) {
-          return responses.ok
+          return responses.created
         } else {
           return responses.internalError
         }

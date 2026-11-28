@@ -30,7 +30,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 // XSS Detection
 //app.use(contentMiddleware.xssDetectionMiddleware());
 
-
+ 
 app.use(express.static("public"));
 app.use("/admin", adminRouter);
 
@@ -46,14 +46,15 @@ app.get("/", function (req, res) {
 app.get("/article", makeCallBack(findArticleById));
 app.get("/articles", makeCallBack(getAllArticles));
 app.get("/view/article", async (req, res) => {
+  console.log(req.query.id)
   const article = await findArticleById(req);
   console.log(article);
   res.render("article", article.body);
 });
 app.get("/view/articles", async (req, res) => {
-  const article = await getAllArticles(req);
-
-  res.render("article", article.body);
+  const articles = await getAllArticles();
+  console.log(articles.body.length)
+  res.render("articles", {articles: articles.body});
 });
 app.use(makeCallBack(notFound));
 

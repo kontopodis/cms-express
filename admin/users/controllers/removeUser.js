@@ -11,7 +11,7 @@ const makeRemoveUser = () => {
       const user = jwt.getTokensUser(token)
       if(!token || !user || !httpRequest.body.email){
 
-        console.log(httpRequest.body)
+
         return responses.badRequest
       }else  if(user.role === "admin"){
        
@@ -20,7 +20,7 @@ const makeRemoveUser = () => {
           return await deleteUser(httpRequest.body.email)
     
         } catch (error) {
-          console.log(error);
+
     
           return responses.internalError
         }

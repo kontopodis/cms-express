@@ -6,14 +6,13 @@ const makeGetUsers = () => {
   return async function getUsers (httpRequest){
     const token = httpRequest.headers.token
     const user = jwt.getTokensUser(token)
-    console.log("Tokens User:")
-    console.log(user)
+
     if(user.role === "admin"){
      
       try {
 
         const payload = await findAll();
-        console.log(payload);
+
         var withHiddenData = [];
         payload.forEach(element => {
 
@@ -22,12 +21,12 @@ const makeGetUsers = () => {
 
         });
         return {
-          statusCode: 200,
+          statusCode: responses.ok.statusCode,
           body: withHiddenData,
         };
       } catch (payload) {
         // TODO: Error logging
-        console.log(payload);
+
         return responses.internalError
       }
     } else if (user.role === "moderator") 
@@ -35,7 +34,6 @@ const makeGetUsers = () => {
       try {
         
         const payload = await findByRole("reader");
-        console.log("payload")
         
         
           var withHiddenData = [];
@@ -47,15 +45,14 @@ const makeGetUsers = () => {
 
           })
   
-          
-          console.log(withHiddenData)
+    
         return {
-          statusCode: 200,
+          statusCode: responses.ok.statusCode,
           body: withHiddenData,
         };
       } catch (payload) {
         // TODO: Error logging
-        console.log(payload);
+
         return responses.internalError
       }
     }
@@ -68,12 +65,12 @@ const makeGetUsers = () => {
           payload.password = "HasBeenRemoved"
   
         return {
-          statusCode: 200,
+          statusCode: responses.ok.statusCode,
           body: [payload],
         };
-      } catch (payload) {
+      } catch (error) {
         // TODO: Error logging
-        console.log(payload);
+        console.log(error)
         return responses.internalError
       }
     } else {

@@ -8,12 +8,19 @@ html
   body(class="body")
     include ./sections/menu.pug
     div(class="article")
-        h1 #{title}
-        p #{content}
-    div 
+
+    if articles && articles.length
+      each article, index in articles
+        article(data-index=index)
+          h2= article.title
+          p= article.summary
+          a(href=`/view/article/?id=${article.id}`) Read more
+
+    else
+      p No articles available.
+
         
-        br
-        small Edited On: #{lastEditedOn}
+
  
 
 

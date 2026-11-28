@@ -15,8 +15,8 @@ const initialUsers = [
 
 
 function Login({ onLogin }) {
-  const [email, setEmail] = useState("mod@gmail.com");
-  const [password, setPassword] = useState("1Aqwerty_");
+  const [email, setEmail] = useState("admin@gmail.com");
+  const [password, setPassword] = useState("1A_qwerty");
   const navigate = useNavigate();
   function submit(e) { e.preventDefault(); onLogin(email, password); navigate("/articles"); }
   return <main className="login-page"><form className="login-card" onSubmit={submit}>

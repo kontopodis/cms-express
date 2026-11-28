@@ -57,7 +57,6 @@ const login = async (httpRequest) => {
 
       } catch (payload) {
         // TODO: Error logging
-        console.log(payload);
         return responses.internalError
       }
     }

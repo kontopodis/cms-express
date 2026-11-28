@@ -1,7 +1,11 @@
 const responses = Object.freeze({
     ok:{
-        statusCode:201,
+        statusCode:200,
         message:"OK"
+    },
+    created:{
+        statusCode:201,
+        message:"Created"
     },
     badRequest:{
         statusCode:400,

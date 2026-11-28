@@ -21,7 +21,7 @@ const makeCreateArticle = (addArticle) => {
 
         const res = addArticle(article);
         if (res) {
-          return responses.ok
+          return responses.created
         } else {
           return responses.internalError
         }

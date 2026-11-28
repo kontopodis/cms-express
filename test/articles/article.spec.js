@@ -1,5 +1,5 @@
-import makeArticle from "../admin/articles/article/index.js"
-import modules from "../admin/modules/index.js"
+import makeArticle from "../../admin/articles/article/index.js"
+import modules from "../../admin/modules/index.js"
 
 import {expect} from "chai"
 const validArticle={

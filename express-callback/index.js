@@ -11,13 +11,12 @@ const makeExpressCallback = (controller)=> {
         headers: req.headers
       }
       //console.log("HTTTP REQUEST")
-      console.log(httpRequest.path,)
-      console.log(httpRequest.method)
+
       
       //console.log("END OF HTTP REQUEST")
       controller(httpRequest)
         .then(httpResponse => {
-          //console.log(httpResponse)
+       
           if (httpResponse.headers) {
             res.set(httpResponse.headers)
           }

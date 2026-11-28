@@ -55,7 +55,7 @@ const makeUpdateUser = () => {
       }
     } catch (payload) {
       // TODO: Error logging
-      console.log(payload);
+
       return responses.internalError
     }
   }
