@@ -3,21 +3,23 @@ html
   head
     style 
       include ../public/stylesheets/style.css
+  script(src="http://localhost:3000/js/tools/contentParser.js")    
 
-
-  body(class="body")
+  body(class="body" onload=`contentParser('${content}','content')`)
     include ./sections/menu.pug
     small Created On: #{createdOn}
     div(class="article")
-        h1 #{title}
-        p #{content}
-    div 
+      h1 #{title}
+      div(id="content" ) 
         
+      
+    div         
         br
         small Edited On: #{lastEditedOn}
  
 
 
-        
+
+
 
     footer Copyright Kontopodis Emmanouil

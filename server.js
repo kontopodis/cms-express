@@ -13,6 +13,7 @@ import {
   contentMiddleware,
 } from "api-security-middleware";
 import NodeCache from  "node-cache" 
+import escapeHTML from './modules/escapeHTML.js'
 
 const userCache = new NodeCache( { stdTTL: 60*60, checkperiod: 60*60 } );
 
@@ -45,13 +46,17 @@ app.get("/", function (req, res) {
 // without authentication
 app.get("/article", makeCallBack(findArticleById));
 app.get("/articles", makeCallBack(getAllArticles));
-app.get("/view/article", async (req, res) => {
+app.get("/post", async (req, res) => {
   console.log(req.query.id)
-  const article = await findArticleById(req);
-  console.log(article);
-  res.render("article", article.body);
+  const response = await findArticleById(req);
+  
+  let article = response.body
+  let escapedContent = escapeHTML(article.content)
+  article.content = escapedContent
+
+  res.render("article", article);
 });
-app.get("/view/articles", async (req, res) => {
+app.get("/blog", async (req, res) => {
   const articles = await getAllArticles();
   console.log(articles.body.length)
   res.render("articles", {articles: articles.body});

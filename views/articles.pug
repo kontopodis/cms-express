@@ -14,7 +14,7 @@ html
         article(data-index=index)
           h2= article.title
           p= article.summary
-          a(href=`/view/article/?id=${article.id}`) Read more
+          a(href=`/post/?id=${article.id}`) Read more
 
     else
       p No articles available.
