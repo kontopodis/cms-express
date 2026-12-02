@@ -1,5 +1,6 @@
 import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
+import esHTML from "../../../modules/escapeHTML.js";
 const makeUpdateArticle = (updateArticleUC) => {
   return async function updateArticle (httpRequest){
     const token = httpRequest.headers.token;
@@ -16,7 +17,7 @@ const makeUpdateArticle = (updateArticleUC) => {
           id: id,
           authorId: authorId,
           title: title,
-          content: content,
+          content: esHTML.escape(content),
           imageUrl: imageUrl,
         };
 

@@ -67,3 +67,8 @@ background-color: #6082B6;
   .dropdown:hover .dropbtn {
     background-color: #252525;
   }
+
+  .article {
+    padding: 1%;
+    background-color: #f9f9f9;
+  }

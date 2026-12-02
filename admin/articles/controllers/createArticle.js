@@ -1,5 +1,6 @@
 import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
+import esHTML from "../../../modules/escapeHTML.js"
 const makeCreateArticle = (addArticle) => {
   return async function createArticle (httpRequest){
     const token = httpRequest.headers.token;
@@ -9,13 +10,13 @@ const makeCreateArticle = (addArticle) => {
       const authorId = user.id;
    
       const title = httpRequest.body.title;
-      const content = httpRequest.body.content;
+      const content = httpRequest.body.content
       const imageUrl = httpRequest.body.imageUrl;
       if (authorId && title && content && imageUrl) {
         const article = {
           authorId:authorId,
           title: title,
-          content: content,
+          content: esHTML.escape(content),
           imageUrl:imageUrl,
         };
 

@@ -3,15 +3,14 @@ html
   head
     style 
       include ../public/stylesheets/style.css
-  script(src="http://localhost:3000/js/tools/contentParser.js")    
 
-  body(class="body" onload=`contentParser('${content}','content')`)
+  body(class="body")
     include ./sections/menu.pug
     small Created On: #{createdOn}
     div(class="article")
       h1 #{title}
       div(id="content" ) 
-        
+      != content
       
     div         
         br
