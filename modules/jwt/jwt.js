@@ -1,4 +1,6 @@
 import jwt from "jsonwebtoken"
+import ErrorLog from "../errorLog/errorLog.js";
+
 const generateAccessToken = (user) => {
   const payload = {
     id: user.id,
@@ -22,6 +24,7 @@ const verifyAccessToken = (token) => {
     const decoded = jwt.verify(token, secret);
     return { success: true, data: decoded };
   } catch (error) {
+    ErrorLog.newError(error)
     return { success: false, error: error.message };
   }
 };

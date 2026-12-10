@@ -22,4 +22,4 @@ const cleanup = ()=>{
   userCache.cleanup()
 }
 
-export { insertToken, deleteToken, getTokensUser,flushAll,getAll };
+export { insertToken, deleteToken, getTokensUser,flushAll,getAll,cleanup };

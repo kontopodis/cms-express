@@ -1,3 +1,4 @@
+import ErrorLog from "../../../modules/errorLog/errorLog.js";
 import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import modules from "../../modules/index.js"
@@ -24,9 +25,9 @@ const makeGetUsers = () => {
           statusCode: responses.ok.statusCode,
           body: withHiddenData,
         };
-      } catch (payload) {
-        // TODO: Error logging
-
+      } catch (error) {
+        
+        ErrorLog.newError(error)
         return responses.internalError
       }
     } else if (user.role === "moderator") 
@@ -50,9 +51,9 @@ const makeGetUsers = () => {
           statusCode: responses.ok.statusCode,
           body: withHiddenData,
         };
-      } catch (payload) {
+      } catch (error) {
         // TODO: Error logging
-
+        ErrorLog.newError(error)
         return responses.internalError
       }
     }
@@ -69,8 +70,7 @@ const makeGetUsers = () => {
           body: [payload],
         };
       } catch (error) {
-        // TODO: Error logging
-        console.log(error)
+        ErrorLog.newError(error)
         return responses.internalError
       }
     } else {

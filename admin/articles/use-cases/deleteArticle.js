@@ -1,3 +1,5 @@
+import ErrorLog from "../../../modules/errorLog/errorLog.js"
+
 const makeDeleteArticle = (articleDB) =>{
     const deleteArticle = async (id) =>{
         
@@ -5,6 +7,7 @@ const makeDeleteArticle = (articleDB) =>{
         if(res){
             return true
         }else{
+            ErrorLog.newError(res)
             return false
         }
     }

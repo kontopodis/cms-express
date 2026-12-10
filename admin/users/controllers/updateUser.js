@@ -1,6 +1,7 @@
 import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import {updateUser as updateUserUC} from "../use-cases/index.js"
+import ErrorLog from "../../../modules/errorLog/errorLog.js";
 const makeUpdateUser = () => {
   return async function updateUser (httpRequest){
     const headers = {
@@ -53,9 +54,9 @@ const makeUpdateUser = () => {
       } else {
         return responses.badRequest
       }
-    } catch (payload) {
-      // TODO: Error logging
-
+    } catch (error) {
+            // TODO: Error logging
+      ErrorLog.newError(error)
       return responses.internalError
     }
   }

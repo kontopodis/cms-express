@@ -1,5 +1,5 @@
 import {app} from './server.js'
-import log from "./modules/log.js"
+
 import {
     ipFilterMiddleware,
     rateLimitMiddleware,
@@ -10,7 +10,7 @@ app.use(ipFilterMiddleware);
 // Rate limit for every IP, maximum of 1 requests in 5 sec
 app.use(rateLimitMiddleware(1000, 1));
 app.listen(port, function () {
-    log(`Server on port ${port}!`);
+    console.log(`Running on http://localhost:${port}/`)
 });
 
 

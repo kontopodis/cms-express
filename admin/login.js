@@ -3,6 +3,7 @@ import bcrypt from "bcrypt"
 import userDB from "../admin/users/data-access/index.js"
 import userService from "./users/use-cases/index.js"
 import responses from "../modules/responses.js"
+import ErrorLog from "../modules/errorLog/errorLog.js"
 const login = async (httpRequest) => {
       const headers = {
         "Content-Type": "application/json",
@@ -55,8 +56,8 @@ const login = async (httpRequest) => {
 
 
 
-      } catch (payload) {
-        // TODO: Error logging
+      } catch (error) {
+        ErrorLog.newError(error)
         return responses.internalError
       }
     }

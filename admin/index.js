@@ -1,6 +1,6 @@
 import express from "express"
 const app = express.Router()
-import log from "../modules/log.js"
+
 import makeCallBack from "../express-callback/index.js"
 import jwtMiddleware from "../middlewares/jwt-middlesware.js"
 import login from "./login.js"

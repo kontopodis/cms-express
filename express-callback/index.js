@@ -1,3 +1,4 @@
+import ErrorLog from '../modules/errorLog/errorLog.js'
 import {userCache} from '../server.js'
 const makeExpressCallback = (controller)=> {
     return (req, res) => {
@@ -10,10 +11,7 @@ const makeExpressCallback = (controller)=> {
         path: req.path,
         headers: req.headers
       }
-      //console.log("HTTTP REQUEST")
 
-      
-      //console.log("END OF HTTP REQUEST")
       controller(httpRequest)
         .then(httpResponse => {
        
@@ -23,8 +21,8 @@ const makeExpressCallback = (controller)=> {
           res.type('json')
           res.status(httpResponse.statusCode).send(httpResponse.body)
         })
-        .catch(e => {
-          console.log(e)
+        .catch(err => {
+          ErrorLog.newError(err)
             res.status(500).send({ error: 'An unkown error occurred.' })
       
         })

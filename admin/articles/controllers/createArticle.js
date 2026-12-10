@@ -1,6 +1,7 @@
 import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import esHTML from "../../../modules/escapeHTML.js"
+import ErrorLog from "../../../modules/errorLog/errorLog.js"
 const makeCreateArticle = (addArticle) => {
   return async function createArticle (httpRequest){
     const token = httpRequest.headers.token;
@@ -24,6 +25,7 @@ const makeCreateArticle = (addArticle) => {
         if (res) {
           return responses.created
         } else {
+          ErrorLog.newError("Could not create the article")
           return responses.internalError
         }
       } else {

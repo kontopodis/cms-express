@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import PageHeading from "./pageHeading";
 import UserController from "../tools/userController";
-function NewUserForm({ getUsers }) {
+function NewUserForm({ createNotification }) {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -12,7 +12,7 @@ function NewUserForm({ getUsers }) {
   function submit(e) { e.preventDefault(); 
     const user = { username: name, email: email, password: password }; 
     UserController.AddUser(user).then((res)=>{
-      console.log(res)
+      createNotification("Add User " + res.statusText)
   navigate("/users/true")
     })
     

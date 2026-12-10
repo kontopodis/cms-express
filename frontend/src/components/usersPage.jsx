@@ -6,7 +6,7 @@ import { useState,useEffect
  } from "react";
 import UserController from "../tools/userController";
 import capitalizeFirstLetter from "../tools/capitaliseFirstLetter";
-function UsersPage({ user, token }) {
+function UsersPage({ user, token, createNotification }) {
 const [users,setUsers] = useState([])
 //const [role, setRole] = useState(capitalizeFirstLetter(existing?.role) || "Reader");
 const navigate = useNavigate()
@@ -29,7 +29,7 @@ const navigate = useNavigate()
   
   const deleteUser = async (email)=>{ 
     await axios.delete("http://localhost:3000/admin/user",{data:{email:email}}).then((res)=>{
-      console.log(res)
+      createNotification("Deleting User " +email+" "+ res.statusText)
 
   }
     )
@@ -44,7 +44,7 @@ const navigate = useNavigate()
         <td><form className="form-card">
   <select value={capitalizeFirstLetter(u.role)} onChange={async (e) => {
           await UserController.UpdateRole(token,u.email,e.target.value).then((res)=>{
-        console.log(res)      
+        createNotification("Update Role " +u.email+" "+ res.statusText)
         navigate("/users/true")
       })
   }}>

@@ -1,6 +1,7 @@
 import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import {deleteUser} from "../use-cases/index.js"
+import ErrorLog from "../../../modules/errorLog/errorLog.js";
 const makeRemoveUser = () => {
     return async function removeUser (httpRequest){
       const headers = {
@@ -21,7 +22,7 @@ const makeRemoveUser = () => {
     
         } catch (error) {
 
-    
+          ErrorLog.newError(error)
           return responses.internalError
         }
       }else{

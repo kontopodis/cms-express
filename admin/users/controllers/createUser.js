@@ -19,7 +19,7 @@ const makeCreateUser = () => {
         return responses.notAuthorised
       }
     } catch (error) {
-      console.log(error)
+      ErrorLog.newError(error)
       return responses.internalError
     }
   }

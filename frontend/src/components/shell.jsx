@@ -2,7 +2,10 @@ import { useState } from "react";
 import { NavLink, Outlet, Link } from "react-router-dom";
 import { FileText, Users, LogOut, Menu } from "lucide-react";
 import capitalizeFirstLetter from "../tools/capitaliseFirstLetter";
-function Shell({ onLogout , user}) {
+import NotificationsWindow from "./notifications";
+
+
+function Shell({ notifications, onLogout , user}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 console.log(user.role)
   return <div className="app-shell">
@@ -13,6 +16,7 @@ console.log(user.role)
         <NavLink to="/articles" onClick={() => setMobileOpen(false)}><FileText size={18} /> Articles</NavLink>
         <NavLink to="/users/true" onClick={() => setMobileOpen(false)}><Users size={18} /> Users</NavLink>
         <NavLink to="/assistants" onClick={() => setMobileOpen(false)}><Users size={18} /> AI Assistants</NavLink>
+        <NavLink to="/log" onClick={() => setMobileOpen(false)}><Users size={18} />Session Log</NavLink>
         
         
       </nav>
@@ -27,7 +31,11 @@ console.log(user.role)
           <Link className="text-link" to={`/users/${user.id}/edit`}><div><b>{user.username}</b><small>{capitalizeFirstLetter(user.role)}</small></div></Link>
         </div>
       </header>
-      <main className="content"><Outlet /></main>
+      <main className="content">
+        <Outlet />
+        
+        </main>
+      
     </section>
   </div>;
 }

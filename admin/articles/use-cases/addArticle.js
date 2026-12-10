@@ -1,3 +1,4 @@
+import ErrorLog from "../../../modules/errorLog/errorLog.js";
 import makeArticle from "../article/index.js"
 
 const makeAddArticle = (articleDB) => {
@@ -7,6 +8,7 @@ const makeAddArticle = (articleDB) => {
     if (res.changes == 1) {
       return true;
     } else {
+      ErrorLog.newError(res)
       return false;
     }
   }

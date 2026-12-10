@@ -1,4 +1,3 @@
-import log from "./modules/log.js";
 import cors from 'cors'
 import express from "express";
 import adminRouter from "./admin/index.js";
@@ -40,7 +39,7 @@ app.set("views", "./views");
 
 app.get("/", function (req, res) {
   res.render("homepage");
-  log("Reloaded index.js", "red");
+  
 });
 
 // without authentication
