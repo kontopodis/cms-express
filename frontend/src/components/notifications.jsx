@@ -1,9 +1,9 @@
-const NotificationsWindow = ({ notifications }) => {
+const NotificationsWindow = ({ ct }) => {
 
     return <>
         <fieldset className="log">
             <legend>Session Log</legend>
-            {notifications.map((n, index) => <div>{index} - {n}<br /></div>)}
+            {ct.notifications.map((n, index) => <div>{index} - {n}<br /></div>)}
         </fieldset>
     </>
 }

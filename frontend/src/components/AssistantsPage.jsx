@@ -4,7 +4,7 @@ import axios from "axios"
 import { useState } from "react"
 import ArticleController from "../tools/articleController"
 import AssistantController from "../tools/assistantController"
-const AssistantsPage = ({ token, createNotification }) => {
+const AssistantsPage = ({ ct }) => {
     const [models, setModels] = useState([])
     const [selectedModel, setSelectedModel] = useState("")
     const [question, setQuestion] = useState("")
@@ -20,26 +20,21 @@ const AssistantsPage = ({ token, createNotification }) => {
     }
 
     const randomArticles = () => {
-        createNotification("Creating a random Article")
-        AssistantController.randomArticles(token, selectedModel).then((res) => {
-            createNotification("Completed a random Article")
+        ct.createNotification("Creating a random Article")
+        AssistantController.randomArticles(selectedModel).then((res) => {
+            ct.createNotification("Completed a random Article")
         })
     }
 
     const createBitcoinReport = () => {
-        AssistantController.createBitcoinReport(token, "")
+        console.log("I will build that later")
     }
 
     const changeRadioSelectedItem = (e) => {
 
         setSelectedModel(e.target.value)
     }
-    const askAgent = (e) => {
-        e.preventDefault()
 
-        AssistantController.askAgent(e.target.value)
-        setQuestion("")
-    }
 
     return <>
         <PageHeading title={"Assistants"} subtitle={"Where AI becomes a great help"} />
@@ -50,15 +45,6 @@ const AssistantsPage = ({ token, createNotification }) => {
                 </>
             })}
         </fieldset>
-        <table><tr><td>
-            {responses.map((r) => {
-
-            })}
-        </td><td><form className="form-card" onSubmit={askAgent}>
-            <input type="textfield" placeholder="Ask the agent" onChange={e => { setQuestion(e.target.value) }} value={question}></input>
-            <button>Ask</button>
-        </form></td></tr></table>
-
         <div className="table-card">
             <table>
                 <thead><tr>

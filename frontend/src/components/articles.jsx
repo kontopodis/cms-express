@@ -3,17 +3,17 @@ import { Link } from "react-router-dom";
 import { Plus, Search } from "lucide-react";
 import PageHeading from "./pageHeading";
 import ArticleController from "../tools/articleController";
-function Articles({ articles, token, getArticles, createNotification }) {
+function Articles({ ct}) {
   const [query, setQuery] = useState("");
   var filtered = []
-  if (!articles){}else{
-   filtered = articles.filter((a) => { return (a.title.toLowerCase().includes(query.toLowerCase())) });
+  if (!ct.articles){}else{
+   filtered = ct.articles.filter((a) => { return (a.title.toLowerCase().includes(query.toLowerCase())) });
 }
   const deleteArticle = (id) => {
     
-    ArticleController.DeleteArticle(token,id).then((res)=>{
-      createNotification("- Deleting Article " + id + " " + res.statusText)
-    getArticles()
+    ArticleController.DeleteArticle(ct,id).then((res)=>{
+      ct.createNotification("- Deleting Article " + id + " " + res.statusText)
+    ct.getArticles()
     })
 
   }

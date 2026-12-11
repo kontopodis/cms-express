@@ -1,7 +1,6 @@
 import axios from "axios"
-import paths from "./paths"
-const GetAllArticles = async () => {
-  return await axios.get(paths.articles).then((res) => {
+const GetAllArticles = async (ct) => {
+  return await axios.get(ct.paths.articles).then((res) => {
     const articles = JSON.parse(res.request.response)
     return (articles)
 
@@ -11,24 +10,24 @@ const GetArticleById = () => {
   // TODO if needed 
 }
 
-const AddArticle = async (token, title, content, imgurl) => {
+const AddArticle = async (ct, title, content, imgurl) => {
   const article = {
 
     title: title,
     content: content,
     imageUrl: imgurl,
   }
-  axios.defaults.headers = { token: token }
-  return await axios.post(paths.article, article
+  axios.defaults.headers = { token: ct.token }
+  return await axios.post(ct.paths.article, article
   ).then((res) => {
     return res
   })
 
 }
-const UpdateArticle = async (token, existing) => {
+const UpdateArticle = async (ct, existing) => {
 
-  axios.defaults.headers = { token: token }
-  return await axios.patch(paths.article, existing
+  axios.defaults.headers = { token: ct.token }
+  return await axios.patch(ct.paths.article, existing
   ).then((res) => {
     return res
 
@@ -37,11 +36,11 @@ const UpdateArticle = async (token, existing) => {
 
   })
 }
-const DeleteArticle = async (token, id) => {
-  axios.defaults.headers = { token: token }
+const DeleteArticle = async (ct, id) => {
+  axios.defaults.headers = { token: ct.token }
   const body = { id: id }
 
-  return await axios.delete(paths.article, { data: body })
+  return await axios.delete(ct.paths.article, { data: body })
     .then((response) => {
       return response
     }).catch((err) => {

@@ -3,6 +3,157 @@
   "errors": [
     "Got all Articles",
     "Got all Articles",
-    "Got all Articles"
+    "Got all Articles",
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {},
+    {},
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {
+      "errno": 14,
+      "code": "SQLITE_CANTOPEN"
+    },
+    {},
+    {},
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {},
+    {},
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "errno": 1,
+      "code": "SQLITE_ERROR"
+    },
+    {
+      "stmt": {},
+      "lastID": 0,
+      "changes": 0
+    }
   ]
 }

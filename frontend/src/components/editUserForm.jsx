@@ -3,9 +3,9 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import PageHeading from "./pageHeading";
 import UserController from "../tools/userController";
 
-function EditUserForm({ user, token, createNotification }) {
+function EditUserForm({ ct }) {
 
-  const { id } = useParams(), navigate = useNavigate(), existing = user;
+  const { id } = useParams(), navigate = useNavigate(), existing = ct.user;
   const [name, setName] = useState(existing?.username || "");
   const [email, setEmail] = useState(existing?.email || "");
   const [password, setPassword] = useState(existing?.password || "");
@@ -17,8 +17,8 @@ function EditUserForm({ user, token, createNotification }) {
       <div className="form-actions"><button className="button primary" onClick={async (e) => {
         e.preventDefault()
 
-        await UserController.UpdateUserName(token, email, name).then((res) => {
-          
+        await UserController.UpdateUserName(ct.token, email, name).then((res) => {
+          ct.createNotification(res)
           navigate("/users/true")
         })
       }}
@@ -29,8 +29,8 @@ function EditUserForm({ user, token, createNotification }) {
       <div className="form-actions"><button className="button primary" onClick={async (e) => {
         e.preventDefault()
 
-        await UserController.UpdateEmail(token, existing.email, email).then((res) => {
-
+        await UserController.UpdateEmail(ct.token, existing.email, email).then((res) => {
+          ct.createNotification(res)
           navigate("/users/true")
         })
       }}>Save changes</button></div>
@@ -40,8 +40,8 @@ function EditUserForm({ user, token, createNotification }) {
       <div className="form-actions"><button className="button primary" onClick={async (e) => {
         e.preventDefault()
 
-        await UserController.UpdatePassword(token, email, password).then((res) => {
-
+        await UserController.UpdatePassword(ct.token, email, password).then((res) => {
+          ct.createNotification(res)
 
           navigate("/users/true")
         })

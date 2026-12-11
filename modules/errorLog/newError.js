@@ -17,7 +17,11 @@ var jsonData = ""
 if(fs.existsSync(filename)){
     let data = fs.readFileSync(filename)
     let parsedData = JSON.parse(data)
-    parsedData.errors.push(error)
+    let errorObject = {
+        timestamp: new Date(),
+        error: error
+    }
+    parsedData.errors.push(errorObject)
     jsonData = JSON.stringify(parsedData, null, 2);
 
 }else{

@@ -6,7 +6,7 @@ import { useState,useEffect
  } from "react";
 import UserController from "../tools/userController";
 import capitalizeFirstLetter from "../tools/capitaliseFirstLetter";
-function UsersPage({ user, token, createNotification }) {
+function UsersPage({ ct }) {
 const [users,setUsers] = useState([])
 //const [role, setRole] = useState(capitalizeFirstLetter(existing?.role) || "Reader");
 const navigate = useNavigate()
@@ -18,7 +18,7 @@ const navigate = useNavigate()
       if (update === "true"){
  // can be better made
  // good for now but i have to make it better next time
-   UserController.GetUsers(token).then((res)=>{
+   UserController.GetUsers(ct).then((res)=>{
       setUsers(res)
       navigate("/users/false")
    
@@ -28,8 +28,8 @@ const navigate = useNavigate()
 
   
   const deleteUser = async (email)=>{ 
-    await axios.delete("http://localhost:3000/admin/user",{data:{email:email}}).then((res)=>{
-      createNotification("Deleting User " +email+" "+ res.statusText)
+    await axios.delete(ct.paths.user,{data:{email:email}}).then((res)=>{
+      ct.createNotification("Deleting User " +email+" "+ res.statusText)
 
   }
     )
@@ -43,8 +43,8 @@ const navigate = useNavigate()
         <td>{u.email}</td>
         <td><form className="form-card">
   <select value={capitalizeFirstLetter(u.role)} onChange={async (e) => {
-          await UserController.UpdateRole(token,u.email,e.target.value).then((res)=>{
-        createNotification("Update Role " +u.email+" "+ res.statusText)
+          await UserController.UpdateRole(ct,u.email,e.target.value).then((res)=>{
+        ct.createNotification("Update Role " +u.email+" "+ res.statusText)
         navigate("/users/true")
       })
   }}>

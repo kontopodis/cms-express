@@ -1,16 +1,34 @@
 import {app} from './server.js'
-
+import 'dotenv/config'
+import db_init from './setup.js';
 import {
     ipFilterMiddleware,
     rateLimitMiddleware,
   } from "api-security-middleware";
-const port = process.env.port || 3000;
+
+  process.argv.forEach((arg)=>{
+    process.env.NODE_ENV = arg
+  })
+
+  if(process.env.NODE_ENV === "DEVELOPEMENT"){
+    process.env.NODE_ACTICE_PORT = process.env.NODE_DEV_PORT
+    process.env.ACTIVE_DB = process.env.SQLITE_DEV_DB
+  }
+  if(process.env.NODE_ENV === "PRODUCTION"){
+    process.env.NODE_ACTICE_PORT = process.env.NODE_PRODUCTION_PORT
+    process.env.ACTIVE_DB = process.env.SQLITE_PRODUCTION_DB
+  }
+
 app.use(ipFilterMiddleware);
 
+db_init(process.env.ACTIVE_DB)
+
+const port  = process.env.NODE_ACTICE_PORT
 // Rate limit for every IP, maximum of 1 requests in 5 sec
 app.use(rateLimitMiddleware(1000, 1));
 app.listen(port, function () {
     console.log(`Running on http://localhost:${port}/`)
 });
+
 
 

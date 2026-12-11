@@ -5,8 +5,10 @@ import capitalizeFirstLetter from "../tools/capitaliseFirstLetter";
 import NotificationsWindow from "./notifications";
 
 
-function Shell({ notifications, onLogout , user}) {
+function Shell({ onLogout , ct}) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+const user = ct.user
 console.log(user.role)
   return <div className="app-shell">
     <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>

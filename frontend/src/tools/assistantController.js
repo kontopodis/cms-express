@@ -2,7 +2,7 @@ import ollama from "ollama"
 import ArticleController from "./articleController"
 import axios from "axios"
 
-const randomArticles = async (token, selectedModel) =>{
+const randomArticles = async (selectedModel) =>{
     console.log("Random Articles CLicked")
 
 const title = await ollama.chat({

@@ -3,28 +3,28 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import PageHeading from "./pageHeading";
 import ArticleController from "../tools/articleController";
 
-function ArticleForm({ articles, token, getArticles, usecase, createNotification }) {
+function ArticleForm({ ct , usecase}) {
   const { id } = useParams(), navigate = useNavigate();
-  const existing = articles.find(a => a.id === id);
+  const existing = ct.articles.find(a => a.id === id);
   const [title, setTitle] = useState(existing?.title || "");
   const [body, setBody] = useState(existing?.content);
 
-  const newArticle = (n) => {
-
-    ArticleController.AddArticle(token, title, body, "img/url").then((res) => {
-      createNotification("Creating Article " + res.statusText)
-      getArticles()
+  const newArticle = () => {
+      console.log("Creating aRTICLE")
+    ArticleController.AddArticle(ct, title, body, "img/url").then((res) => {
+      ct.createNotification("Creating Article " + res.statusText)
+      ct.getArticles()
     })
   }
 
-  const updateArticle = (n) => {
+  const updateArticle = () => {
    
     existing.content = body
     existing.title = title
-    ArticleController.UpdateArticle(token, existing).then((res) => {
-      createNotification("Updating Article " + id + " " + res.statusText)
+    ArticleController.UpdateArticle(ct, existing).then((res) => {
+      ct.createNotification("Updating Article " + id + " " + res.statusText)
       console.log(res)
-      getArticles()
+      ct.getArticles()
     })
   }
   function submit(e) {

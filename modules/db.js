@@ -3,7 +3,7 @@ import {open} from "sqlite"
 
 const makeDB = async () => {
     return  await open({
-        filename: 'cms-express.db',
+        filename: process.env.ACTIVE_DB,
         driver: sqlite3.Database
       })
     

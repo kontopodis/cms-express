@@ -9,36 +9,47 @@ import UsersPage from "./components/usersPage";
 import NewUserForm from "./components/newUserForm";
 import EditUserForm from "./components/editUserForm";
 import ArticleController from "./tools/articleController";
-import UserController from "./tools/userController";
 import AssistantsPage from "./components/AssistantsPage";
 import NotificationsWindow from "./components/notifications";
+import paths from "./tools/paths";
 function NotFound() { return <div className="form-card"><h2>Record not found</h2><Link to="/articles" className="text-link">Back to articles</Link></div> }
 
 export default function App() {
   const [authenticated, setAuthenticated] = useState(false);
   const [token, setToken] = useState("")
   const [articles, setArticles] = useState([]);
-  const [email, setEmail] = useState("")
   const [user, setUser] = useState({})
   const [notifications, setNotifications] = useState([])
+  const [port,setPort] = useState(3000)
 
 //This i will change into a general context controller
   const createNotification = (entry) => {
     setNotifications([...notifications, entry])
   }
-
   const getArticles = async () => {
-    await ArticleController.GetAllArticles().then(articles => {
+    await ArticleController.GetAllArticles(contextController).then(articles => {
       console.log(articles)
       setArticles(articles)
     })
   }
+  var contextController = {
+    authenticated: authenticated, 
+    token: token,
+    articles:articles,
+    user:user,
+    notifications: notifications,
+    port:port,
+    setPort: setPort,
+    createNotification: createNotification,
+    getArticles: getArticles,
+    paths:paths(port)
+  }
+
 
 
 
   const connectApi = (email, password) => {
-    setEmail(email)
-    axios.post("http://localhost:3000/admin/login", {
+    axios.post(contextController.paths.login, {
       password: password,
       email: email,
     }).then((r) => {
@@ -64,16 +75,16 @@ export default function App() {
   }
 
   return <Routes>
-    <Route path="/" element={authenticated ? <Navigate to="/articles" /> : <Login onLogin={connectApi} />} />
-    <Route element={authenticated ? <Shell notifications={notifications} onLogout={logOut} user={user} /> : <Navigate to="/" />}>
-      <Route path="/articles" element={<Articles articles={articles} token={token} getArticles={getArticles} createNotification={createNotification} />} />
-      <Route path="/articles/new" element={<ArticleForm articles={articles} token={token} getArticles={getArticles} usecase="new" createNotification={createNotification} />} />
-      <Route path="/articles/:id/edit" element={<ArticleForm articles={articles} token={token} getArticles={getArticles} usecase="update" createNotification={createNotification} />} />
-      <Route path="/users/:update" element={<UsersPage user={user} token={token} createNotification={createNotification} />} />
-      <Route path="/users/new" element={<NewUserForm />} createNotification={createNotification} />
-      <Route path="/users/:id/edit" element={<EditUserForm token={token} user={user} />} createNotification={createNotification} />
-      <Route path="assistants" element={<AssistantsPage token={token} />} createNotification={createNotification} />
-      <Route path="log" element={<NotificationsWindow notifications={notifications} />} />
+    <Route path="/" element={authenticated ? <Navigate to="/articles" /> : <Login ct = {contextController} onLogin={connectApi} />} />
+    <Route element={authenticated ? <Shell ct = {contextController} onLogout={logOut} /> : <Navigate to="/" />}>
+      <Route path="/articles" element={<Articles ct ={contextController} />} />
+      <Route path="/articles/new" element={<ArticleForm ct ={contextController} usecase="new" />} />
+      <Route path="/articles/:id/edit" element={<ArticleForm ct ={contextController} usecase="update"  />} />
+      <Route path="/users/:update" element={<UsersPage ct ={contextController} />} />
+      <Route path="/users/new" element={<NewUserForm  ct ={contextController}/>}  />
+      <Route path="/users/:id/edit" element={<EditUserForm ct ={contextController} />}  />
+      <Route path="assistants" element={<AssistantsPage ct ={contextController} />}  />
+      <Route path="log" element={<NotificationsWindow ct={contextController} />} />
 
 
     </Route>
