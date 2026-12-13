@@ -11,9 +11,11 @@ import {
   updateUser,
 } from "./users/controllers/index.js"
 import articlesRouter from "./articles/index.js"
+import reportsRouter from "./reports/index.js"
 
 
 app.use("/",articlesRouter)
+app.use("/",reportsRouter)
 
 // without authentication
 app.post("/login", makeCallBack(login));

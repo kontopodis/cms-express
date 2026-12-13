@@ -15,10 +15,12 @@ console.log(user.role)
       <div className="brand"><span className="brand-mark small">A</span><span>Admin<span className="brand-light">Panel</span></span></div>
       <div className="nav-caption">WORKSPACE</div>
       <nav>
+        <NavLink to="/main" onClick={() => setMobileOpen(false)}><Users size={18} />Main</NavLink>
         <NavLink to="/articles" onClick={() => setMobileOpen(false)}><FileText size={18} /> Articles</NavLink>
         <NavLink to="/users/true" onClick={() => setMobileOpen(false)}><Users size={18} /> Users</NavLink>
         <NavLink to="/assistants" onClick={() => setMobileOpen(false)}><Users size={18} /> AI Assistants</NavLink>
         <NavLink to="/log" onClick={() => setMobileOpen(false)}><Users size={18} />Session Log</NavLink>
+        
         
         
       </nav>

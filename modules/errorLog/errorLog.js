@@ -1,7 +1,8 @@
 import newError from "./newError.js"
-
+import getLogs from "./getLogs.js"
 const ErrorLog = Object.freeze({
-newError
+newError,
+getLogs
 })
 
 export default ErrorLog

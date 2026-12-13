@@ -13,13 +13,17 @@ import {
   if(process.env.NODE_ENV === "DEVELOPEMENT"){
     process.env.NODE_ACTICE_PORT = process.env.NODE_DEV_PORT
     process.env.ACTIVE_DB = process.env.SQLITE_DEV_DB
+    process.env.ERROR_LOG_PATH = "errorLog/dev/"
   }
   if(process.env.NODE_ENV === "PRODUCTION"){
     process.env.NODE_ACTICE_PORT = process.env.NODE_PRODUCTION_PORT
     process.env.ACTIVE_DB = process.env.SQLITE_PRODUCTION_DB
+    process.env.ERROR_LOG_PATH = "errorLog"
   }
 
 app.use(ipFilterMiddleware);
+
+
 
 db_init(process.env.ACTIVE_DB)
 

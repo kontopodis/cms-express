@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13T12:00:25.762Z",
+  "errors": [
+    {
+      "name": "TokenExpiredError",
+      "message": "jwt expired",
+      "expiredAt": "2026-12-13T11:17:38.000Z"
+    },
+    {
+      "timestamp": "2026-12-13T12:00:25.770Z",
+      "error": {
+        "name": "TokenExpiredError",
+        "message": "jwt expired",
+        "expiredAt": "2026-12-13T11:17:38.000Z"
+      }
+    }
+  ]
+}

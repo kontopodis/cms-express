@@ -7,7 +7,7 @@ const month   = dateObj.getUTCMonth() + 1; // months from 1-12
 const day     = dateObj.getUTCDate();
 const year    = dateObj.getUTCFullYear();
 
-let filename = "log/"+day+"-"+month+"-"+year+".json"
+let filename = process.env.ERROR_LOG_PATH+day+"-"+month+"-"+year+".json"
 return filename
 }
 
@@ -32,15 +32,20 @@ if(fs.existsSync(filename)){
     jsonData = JSON.stringify(data, null, 2);
 
 }
-
+let response = {msg: "",error:""}
 fs.writeFileSync(filename, jsonData, 'utf8', (err) => {
     if (err) {
-        console.error('Error writing to file', err);
+        response = {msg:'Error writing to file', error: err};
     } else {
-        console.log('Data written to file');
+        response = {msg:'Data written to file', error: "None"};
     }
 });
-    
+
+if (response.msg === ""){
+    response = {msg:'Data written to file', error: "None"};
+}
+
+return response
 
 }
 

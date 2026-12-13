@@ -11,6 +11,7 @@ import EditUserForm from "./components/editUserForm";
 import ArticleController from "./tools/articleController";
 import AssistantsPage from "./components/AssistantsPage";
 import NotificationsWindow from "./components/notifications";
+import Main from "./components/main";
 import paths from "./tools/paths";
 function NotFound() { return <div className="form-card"><h2>Record not found</h2><Link to="/articles" className="text-link">Back to articles</Link></div> }
 
@@ -75,7 +76,7 @@ export default function App() {
   }
 
   return <Routes>
-    <Route path="/" element={authenticated ? <Navigate to="/articles" /> : <Login ct = {contextController} onLogin={connectApi} />} />
+    <Route path="/" element={authenticated ? <Navigate to="/main" /> : <Login ct = {contextController} onLogin={connectApi} />} />
     <Route element={authenticated ? <Shell ct = {contextController} onLogout={logOut} /> : <Navigate to="/" />}>
       <Route path="/articles" element={<Articles ct ={contextController} />} />
       <Route path="/articles/new" element={<ArticleForm ct ={contextController} usecase="new" />} />
@@ -85,6 +86,7 @@ export default function App() {
       <Route path="/users/:id/edit" element={<EditUserForm ct ={contextController} />}  />
       <Route path="assistants" element={<AssistantsPage ct ={contextController} />}  />
       <Route path="log" element={<NotificationsWindow ct={contextController} />} />
+      <Route path="/main" element={<Main ct={contextController} />} />
 
 
     </Route>

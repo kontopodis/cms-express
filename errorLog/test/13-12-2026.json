@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-13T09:37:34.257Z",
+  "errors": [
+    {
+      "timestamp": "2026-12-13T09:39:02.270Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T09:53:46.917Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T09:54:22.550Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T09:57:37.238Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:10:52.845Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:23:55.112Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:25:16.295Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:28:24.100Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:28:48.287Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:29:34.071Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:29:57.085Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:34:16.789Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:37:56.988Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-13T10:38:44.697Z",
+      "error": "Just a test Error"
+    }
+  ]
+}

@@ -21,7 +21,7 @@ const AssistantsPage = ({ ct }) => {
 
     const randomArticles = () => {
         ct.createNotification("Creating a random Article")
-        AssistantController.randomArticles(selectedModel).then((res) => {
+        AssistantController.randomArticles(ct,selectedModel).then((res) => {
             ct.createNotification("Completed a random Article")
         })
     }

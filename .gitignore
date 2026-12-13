@@ -1,2 +1,5 @@
 node_modules/
 .env
+cms_express.db
+cms_express_dev.db
+cms_express_test.db
