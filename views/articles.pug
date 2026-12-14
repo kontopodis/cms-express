@@ -14,7 +14,9 @@ html
         article(data-index=index)
           h2= article.title
           p= article.summary
-          a(href=`/post/?id=${article.id}`) Read more
+           
+          small 
+            a(href=`/post/?id=${article.id}` class="nav-link") Read more
 
     else
       p No articles available.
@@ -26,4 +28,5 @@ html
 
         
 
-    footer Copyright Kontopodis Emmanouil
+
+    include ./sections/footer.pug

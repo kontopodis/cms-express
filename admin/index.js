@@ -20,6 +20,15 @@ app.use("/",reportsRouter)
 // without authentication
 app.post("/login", makeCallBack(login));
 app.post("/user", makeCallBack(createUser));
+app.post("/check",async (req,res)=>{
+  const response = await login(req)  
+  if(response.statusCode === 200){
+    res.cookie("token",response.body.token)
+    res.redirect("/")
+  }else{
+    res.send(response)
+  }
+})
 
 //Only Admins access
 app.get("/users",jwtMiddleware, makeCallBack(getUsers));

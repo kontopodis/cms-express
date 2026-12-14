@@ -13,7 +13,7 @@ const [cacheReport,setCacheReport] = useState([{
     }
 }])
 
-const [logsReport,setLogsReport] = useState(false)
+const [logsReport,setLogsReport] = useState("false")
 
 if(cacheReport.length === 1 ){
 
@@ -29,7 +29,7 @@ if(cacheReport.length === 1 ){
     })
 }
 
-if(logsReport.length === false ){
+if(logsReport.length === "false" ){
 
     axios.defaults.headers = { token: ct.token }
     axios.get(ct.paths.logs)
