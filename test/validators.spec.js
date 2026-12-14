@@ -1,12 +1,12 @@
-import Pass from "../admin/modules/password.js"
-import Id from "../admin/modules/id.js"
-import encryptOassword from "../admin/modules/encrypt.js"
+import Pass from "../api/modules/password.js"
+import Id from "../api/modules/id.js"
+import encryptOassword from "../api/modules/encrypt.js"
 import bcrypt from 'bcrypt'
-import userDB from "../admin/users/data-access/index.js"
-import makeUser from "../admin/users/user/index.js"
+import userDB from "../api/users/data-access/index.js"
+import makeUser from "../api/users/user/index.js"
 import { expect, assert } from "chai"
-import validator from "../admin/modules/email.js"
-import validators from "../admin/modules/index.js"
+import validator from "../api/modules/email.js"
+import validators from "../api/modules/index.js"
 
   describe("Id tests", () => {
     let id = Id.createId();

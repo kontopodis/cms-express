@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import request from "supertest";
 import {app} from "../../server.js";
-import userService from "../../admin/users/use-cases/index.js";
+import userService from "../../api/users/use-cases/index.js";
 
 let readerToken;
 let moderatorToken;
@@ -57,6 +57,7 @@ describe("Authenticate a user", () => {
             // create reader
       await userService.addUser(reader);
       const readerUser = await userService.findByEmail(reader.email);
+     
     
     } catch (err) {
       console.log(err);
@@ -67,6 +68,7 @@ describe("Authenticate a user", () => {
     const response = await request(app)   
       .patch("/admin/user")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send({
         case: "email",
         value: reader.email,
@@ -75,6 +77,7 @@ describe("Authenticate a user", () => {
       await request(app)
       .patch("/admin/user")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         email: reader.email,
         case: "toReader",
@@ -127,6 +130,7 @@ describe("Authenticate a user", () => {
     const response = await request(app)   
       .patch("/admin/user")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send({
         case: "email",
         value: reader.email,
@@ -139,6 +143,7 @@ describe("Authenticate a user", () => {
     const response = await request(app)
       .patch("/admin/user")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send({
         case: "password",
         value: "1A_qwerty",
@@ -150,6 +155,7 @@ describe("Authenticate a user", () => {
     const response = await request(app)
       .patch("/admin/user")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send({
         case: "username",
         value: "kontopodis",
@@ -194,6 +200,7 @@ describe("Authenticate a user", () => {
     const response = await request(app)
       .patch("/admin/user")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         email: reader.email,
         case: "toAdmin",
@@ -211,6 +218,7 @@ describe("Authenticate a user", () => {
     const response = await request(app)
       .patch("/admin/user")
       .set("token", adminToken)
+      .set("Cookie","token="+readerToken)
       .send({
         email: reader.email,
         case: "toModerator",
@@ -226,15 +234,16 @@ describe("Authenticate a user", () => {
   it("Gets 201 when an admin trying to get all users", async () => {
     const response = await request(app)
       .get("/admin/users")
-      .set("token", adminToken);
-
+      .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
     expect(response.status).to.be.equal(200);
   });
 
     it("Gets 201 when an moderator trying to get all readers", async () => {
     const response = await request(app)
       .get("/admin/users")
-      .set("token", moderatorToken);
+      .set("token", moderatorToken)
+      .set("Cookie","token="+moderatorToken)
 
     expect(response.status).to.be.equal(200);
   });
@@ -286,7 +295,8 @@ describe("Authenticate a user", () => {
   it("Gets 201 and only its own data when its a Reader", async () => {
     const response = await request(app)
       .get("/admin/users")
-      .set("token", readerToken);
+      .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
 
     expect(response.status).to.be.equal(200);
     expect()

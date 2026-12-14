@@ -1,12 +1,12 @@
 import express from "express"
 const pugRouter = express.Router();
-import { findArticleById, getAllArticles } from "../admin/articles/controllers/index.js";
+import { findArticleById, getAllArticles } from "../api/articles/controllers/index.js";
 import esHTML from "../modules/escapeHTML.js";
 pugRouter.get("/post", async (req, res) => {
     const response = await findArticleById(req);
 
     let article = response.body
-    console.log("Get Article")
+    
 
     let es_content = esHTML.unescape(article.content)
 
@@ -16,7 +16,7 @@ pugRouter.get("/post", async (req, res) => {
 });
 pugRouter.get("/blog", async (req, res) => {
     const articles = await getAllArticles();
-    console.log(articles.body.length)
+    
     res.render("articles", { articles: articles.body });
 });
 pugRouter.get("/", function (req, res) {

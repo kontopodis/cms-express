@@ -1,5 +1,5 @@
 import sqlite3 from "sqlite3"
-import userService from "./admin/users/use-cases/index.js";
+import userService from "./api/users/use-cases/index.js";
 
 
 const db_init = (db) =>{

@@ -1,6 +1,6 @@
 import cors from 'cors'
 import express from "express";
-import adminRouter from "./admin/index.js";
+import adminRouter from "./api/index.js";
 import bodyParser from "body-parser";
 import notFound from "./controllers/notFound.js";
 import makeCallBack from "./express-callback/index.js";
@@ -8,7 +8,7 @@ import esHTML from "./modules/escapeHTML.js";
 import {
   getAllArticles,
   findArticleById,
-} from "./admin/articles/controllers/index.js";
+} from "./api/articles/controllers/index.js";
 
 import NodeCache from  "node-cache" 
 import cookieParser from 'cookie-parser';

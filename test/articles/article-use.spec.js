@@ -1,11 +1,11 @@
 import {expect} from "chai"
-import articleService from "../../admin/articles/use-cases/index.js"
-import modules from "../../admin/modules/index.js"
+import articleService from "../../api/articles/use-cases/index.js"
+import modules from "../../api/modules/index.js"
 import db_init from "../../setup.js"
 import "dotenv/config"
 process.env.ERROR_LOG_PATH = "errorLog/test/"
 process.env.ACTIVE_DB = process.env.SQLITE_TEST_DB
-console.log("Active db",process.env.ACTIVE_DB)
+
 db_init(process.env.ACTIVE_DB)
 const validArticle={
     id:modules.createId(),

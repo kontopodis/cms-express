@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import request from "supertest";
 import {app} from "../../server.js";
-import articleService from "../../admin/articles/use-cases/index.js"
+import articleService from "../../api/articles/use-cases/index.js"
 
 let readerToken;
 let moderatorToken;
@@ -45,7 +45,10 @@ describe("Article tests", () => {
       password: reader.password,
       email: reader.email,
     });
+
     readerToken = reader_response.body.token;
+
+
   });
 
   after("clean up",async ()=>{
@@ -59,6 +62,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .post("/admin/article")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         title: "A title",
         content: "Some Content",
@@ -79,6 +83,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .patch("/admin/article")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send(articleToUpdate);
 
     expect(response.statusCode).to.be.equal(200);
@@ -88,6 +93,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .delete("/admin/article")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         id: articleToUpdate.id,
       });
@@ -99,6 +105,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .post("/admin/article")
       .set("token", moderatorToken)
+      .set("Cookie","token="+moderatorToken)
       .send({
         title: "A title",
         content: "Some Content",
@@ -119,6 +126,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .patch("/admin/article")
       .set("token", moderatorToken)
+      .set("Cookie","token="+moderatorToken)
       .send(articleToUpdate);
 
     expect(response.statusCode).to.be.equal(200);
@@ -128,6 +136,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .delete("/admin/article")
       .set("token", moderatorToken)
+      .set("Cookie","token="+moderatorToken)
       .send({
         id: articleToUpdate.id,
       });
@@ -136,9 +145,11 @@ describe("Article tests", () => {
   });
 
   it("Should return 403 when creating an article by reader", async () => {
+
     const response = await request(app)
       .post("/admin/article")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send({
         title: "A title",
         content: "Some Content",
@@ -155,6 +166,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .patch("/admin/article")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send(articleToUpdate);
 
     expect(response.statusCode).to.be.equal(403);
@@ -164,6 +176,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .delete("/admin/article")
       .set("token", readerToken)
+      .set("Cookie","token="+readerToken)
       .send({
         id: articleToUpdate.id,
       });
@@ -175,6 +188,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .post("/admin/article")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         content: "Some Content",
         imageUrl: "some/url/somewhere",
@@ -185,6 +199,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .post("/admin/article")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         title: "A title",
         imageUrl: "some/url/somewhere",
@@ -195,6 +210,7 @@ describe("Article tests", () => {
     const response = await request(app)
       .post("/admin/article")
       .set("token", adminToken)
+      .set("Cookie","token="+adminToken)
       .send({
         title: "A title",
         content: "Some Content",

@@ -44,6 +44,7 @@ describe("Error Log",()=>{
             const response = await request(app)
             .get("/admin/logs")
             .set("token",adminToken)
+            .set("Cookie","token="+adminToken)
             
             expect(response.body).to.be.an("array")
     })

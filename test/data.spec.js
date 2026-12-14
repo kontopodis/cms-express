@@ -1,8 +1,7 @@
-import userDB from "../admin/users/data-access/index.js"
-import Id from "../admin/modules/id.js"
-import { expect, assert } from "chai"
-import userMakeDB from "../admin/users/data-access/user-db.js"
-import makeUser from "../admin/users/user/index.js"
+import userDB from "../api/users/data-access/index.js"
+import Id from "../api/modules/id.js"
+import { expect } from "chai"
+import makeUser from "../api/users/user/index.js"
 
   describe("Database Tests", () => {
     after("Cleaning up", async () => {

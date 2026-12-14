@@ -1,6 +1,6 @@
 import app from "../../server.js";
 import {expect} from "chai"
-import articleService from "../../admin/articles/data-access"
+import articleService from "../../api/articles/data-access"
 import {
   SupertestSecurity,
   dataPreparation,

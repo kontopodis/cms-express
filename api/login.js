@@ -1,6 +1,6 @@
 import jwt from "../modules/jwt/index.js"
 import bcrypt from "bcrypt"
-import userDB from "../admin/users/data-access/index.js"
+import userDB from "../api/users/data-access/index.js"
 import userService from "./users/use-cases/index.js"
 import responses from "../modules/responses.js"
 import ErrorLog from "../modules/errorLog/errorLog.js"
@@ -11,21 +11,26 @@ const login = async (httpRequest) => {
       try {
         let emailJS = httpRequest.body.email
         let pass = httpRequest.body.password
-   
+        
 
         if(!emailJS || !pass){
             return responses.badRequest
         }else{
           let emailL = emailJS.toLowerCase() 
           let email = emailL.trim()
-          let user = await userDB.findByEmail(email)
+          
+          let userServiceRes = await userService.findByEmail(email)
+          let user = userServiceRes.body
+          
+                
+          
             if(!user){
+              
                 return responses.notAthenticated
             }else{
 
-        
                 let match = await bcrypt.compare(pass,user.password)
-              
+                
                 if(match){
                     let token = jwt.generateToken(user)
                     jwt.insertToken(token,user)
@@ -34,10 +39,11 @@ const login = async (httpRequest) => {
                       id: user.id
                     }
 
-                   await userService.updateUser(update)
-             
+                   const upd = await userService.updateUser(update)
+                    
                     let withHiddenData = user
                     withHiddenData.password = "HasBeenRemoved"
+                    
                     return {
                         headers,
                         statusCode:200,

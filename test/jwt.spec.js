@@ -1,6 +1,6 @@
 import { expect, assert } from "chai"
-import makeUser from "../admin/users/user/index.js"
-import Id from "../admin/modules/id.js"
+import makeUser from "../api/users/user/index.js"
+import Id from "../api/modules/id.js"
 import jwt from "../modules/jwt/index.js"
 import {userCache} from "../server.js"
 

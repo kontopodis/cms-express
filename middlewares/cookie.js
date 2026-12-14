@@ -4,7 +4,7 @@ const CookieMiddleWare = (req, res, next) => {
 
   
   let cookie = req.cookies
-  console.log(cookie)
+
     next()
 };
 
