@@ -505,6 +505,10 @@
     {
       "timestamp": "2026-12-14T19:05:37.328Z",
       "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-14T19:11:52.631Z",
+      "error": "Just a test Error"
     }
   ]
 }

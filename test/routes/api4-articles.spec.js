@@ -27,21 +27,21 @@ let articleToUpdate;
 describe("Article tests", () => {
   before(async () => {
     // login admin
-    const admin_response = await request(app).post("/admin/login").send({
+    const admin_response = await request(app).post("/api/login").send({
       password: admin.password,
       email: admin.email,
     });
     adminToken = admin_response.body.token;
 
         // login moderator
-    const mod_response = await request(app).post("/admin/login").send({
+    const mod_response = await request(app).post("/api/login").send({
       password: moderator.password,
       email: moderator.email,
     });
     moderatorToken = mod_response.body.token;
 
         // login reader
-    const reader_response = await request(app).post("/admin/login").send({
+    const reader_response = await request(app).post("/api/login").send({
       password: reader.password,
       email: reader.email,
     });
@@ -60,7 +60,7 @@ describe("Article tests", () => {
 
   it("Should return 201 when creating an article by admin", async () => {
     const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -81,7 +81,7 @@ describe("Article tests", () => {
     articleToUpdate.createdOn = ""
     articleToUpdate.lastEditedOn = ""
     const response = await request(app)
-      .patch("/admin/article")
+      .patch("/api/article")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send(articleToUpdate);
@@ -91,7 +91,7 @@ describe("Article tests", () => {
 
   it("should return 201 when deleting an article by admin", async () => {
     const response = await request(app)
-      .delete("/admin/article")
+      .delete("/api/article")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -103,7 +103,7 @@ describe("Article tests", () => {
 
   it("Should return 201 when creating an article by moderator", async () => {
     const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .set("token", moderatorToken)
       .set("Cookie","token="+moderatorToken)
       .send({
@@ -124,7 +124,7 @@ describe("Article tests", () => {
     articleToUpdate.createdOn = ""
     articleToUpdate.lastEditedOn = ""
     const response = await request(app)
-      .patch("/admin/article")
+      .patch("/api/article")
       .set("token", moderatorToken)
       .set("Cookie","token="+moderatorToken)
       .send(articleToUpdate);
@@ -134,7 +134,7 @@ describe("Article tests", () => {
 
   it("should return 201 when deleting an article by moderator", async () => {
     const response = await request(app)
-      .delete("/admin/article")
+      .delete("/api/article")
       .set("token", moderatorToken)
       .set("Cookie","token="+moderatorToken)
       .send({
@@ -147,7 +147,7 @@ describe("Article tests", () => {
   it("Should return 403 when creating an article by reader", async () => {
 
     const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -164,7 +164,7 @@ describe("Article tests", () => {
     articleToUpdate.createdOn = ""
     articleToUpdate.lastEditedOn = ""
     const response = await request(app)
-      .patch("/admin/article")
+      .patch("/api/article")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send(articleToUpdate);
@@ -174,7 +174,7 @@ describe("Article tests", () => {
 
   it("should return 403 when deleting an article by reader", async () => {
     const response = await request(app)
-      .delete("/admin/article")
+      .delete("/api/article")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -186,7 +186,7 @@ describe("Article tests", () => {
 
   it("should return 400 when title is not defined", async () => {
     const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -197,7 +197,7 @@ describe("Article tests", () => {
   });
   it("should return 400 when content is not defined", async () => {
     const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -208,7 +208,7 @@ describe("Article tests", () => {
   });
   it("should return 400 when image is not defined", async () => {
     const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -220,7 +220,7 @@ describe("Article tests", () => {
   it(
     "should return 403 when trying to create an article without authentication",async ()=>{
       const response = await request(app)
-      .post("/admin/article")
+      .post("/api/article")
       .send({
         title: "A title",
         content: "Some Content",
@@ -232,7 +232,7 @@ describe("Article tests", () => {
   it(
     "should return 403 when trying to update an article without authentication",async ()=>{
       const response = await request(app)
-      .patch("/admin/article")
+      .patch("/api/article")
       .send({
         title: "A title",
         content: "Some Content",
@@ -244,7 +244,7 @@ describe("Article tests", () => {
   it(
     "should return 403 when trying to delete an article without authentication",async ()=>{
       const response = await request(app)
-      .delete("/admin/article")
+      .delete("/api/article")
       .send({
         title: "A title",
         content: "Some Content",

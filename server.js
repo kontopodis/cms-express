@@ -26,7 +26,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true })); 
 
 app.use(express.static("public"));
-app.use("/admin", adminRouter);
+app.use("/api", adminRouter);
 
 app.set("view engine", "pug");
 app.set("views", "./views");

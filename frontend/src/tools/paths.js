@@ -1,13 +1,13 @@
 
 const paths =(port=3000)=>{
 const root = "http://localhost:" + port// <-- Remember to change this
-const articles = root + "/admin/articles"
-const article = root +  "/admin/article"
-const user = root +  "/admin/user"
-const users = root + "/admin/users"
-const login = root + "/admin/login"
-const cache = root + "/admin/cache"
-const logs = root + "/admin/logs"
+const articles = root + "/api/articles"
+const article = root +  "/api/article"
+const user = root +  "/api/user"
+const users = root + "/api/users"
+const login = root + "/api/login"
+const cache = root + "/api/cache"
+const logs = root + "/api/logs"
     return Object.freeze({ 
     root,
     articles,

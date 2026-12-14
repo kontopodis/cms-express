@@ -10,7 +10,7 @@ const admin = {
  var adminToken = ""
 describe("Error Log",()=>{
     before("",async ()=>{
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       password: admin.password,
       email: admin.email,
     });
@@ -39,10 +39,10 @@ describe("Error Log",()=>{
         let files = ErrorLog.getLogs()        
         expect(files[0].data.errors).to.be.an("array")
     })
-    it("Gets 200 on route /admin/logs/ ", async ()=>{
+    it("Gets 200 on route /api/logs/ ", async ()=>{
 
             const response = await request(app)
-            .get("/admin/logs")
+            .get("/api/logs")
             .set("token",adminToken)
             .set("Cookie","token="+adminToken)
             

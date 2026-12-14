@@ -66,7 +66,7 @@ describe("Authenticate a user", () => {
   after(async()=>{
          reader.email = "reader@gmail.com"
     const response = await request(app)   
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -75,7 +75,7 @@ describe("Authenticate a user", () => {
       });
 
       await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -86,7 +86,7 @@ describe("Authenticate a user", () => {
   });
   it("Gets 200 for new login of Reader", async () => {
     try{
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       password: reader.password,
       email: reader.email,
     });
@@ -100,7 +100,7 @@ describe("Authenticate a user", () => {
 
     it("Gets 200 for new login of Moderator", async () => {
     try{
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       password: moderator.password,
       email: moderator.email,
     });
@@ -114,7 +114,7 @@ describe("Authenticate a user", () => {
 
       it("Gets 200 for new login of Admin", async () => {
     try{
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       password: admin.password,
       email: admin.email,
     });
@@ -128,7 +128,7 @@ describe("Authenticate a user", () => {
   it("Gets 201 when reader updates his email", async () => {
      reader.email = "manos@gmail.com"
     const response = await request(app)   
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -141,7 +141,7 @@ describe("Authenticate a user", () => {
   });
   it("Gets 201 when reader updates his password", async () => {
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -153,7 +153,7 @@ describe("Authenticate a user", () => {
   });
   it("Gets 201 when reader updates his username", async () => {
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -164,7 +164,7 @@ describe("Authenticate a user", () => {
     expect(response.status).to.be.equal(200);
   });
   it("Gets 401 for invalid password", async () => {
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       email: "manos123@gmail.com",
       password: "1trtrt",
     });
@@ -172,7 +172,7 @@ describe("Authenticate a user", () => {
     expect(response.status).to.be.equal(401);
   });
   it("Gets 401 for invalid email syntax", async () => {
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       email: "manos123gmail.com",
       password: "1A_dcfddsfvbedfgvb",
     });
@@ -180,14 +180,14 @@ describe("Authenticate a user", () => {
     expect(response.status).to.be.equal(401);
   });
   it("Gets 400 for not providing email", async () => {
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       password: "1A_dcfddsfvbedfgvb",
     });
 
     expect(response.status).to.be.equal(400);
   });
   it("Gets 400 for not providing password", async () => {
-    const response = await request(app).post("/admin/login").send({
+    const response = await request(app).post("/api/login").send({
       email: "manos123@gmail.com",
     });
 
@@ -198,7 +198,7 @@ describe("Authenticate a user", () => {
    // const user = await userService.findByEmail(reader.email);
 
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
       .send({
@@ -216,7 +216,7 @@ describe("Authenticate a user", () => {
  //   const user = await userService.findByEmail(reader.email);
 
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", adminToken)
       .set("Cookie","token="+readerToken)
       .send({
@@ -233,7 +233,7 @@ describe("Authenticate a user", () => {
 
   it("Gets 201 when an admin trying to get all users", async () => {
     const response = await request(app)
-      .get("/admin/users")
+      .get("/api/users")
       .set("token", adminToken)
       .set("Cookie","token="+adminToken)
     expect(response.status).to.be.equal(200);
@@ -241,7 +241,7 @@ describe("Authenticate a user", () => {
 
     it("Gets 201 when an moderator trying to get all readers", async () => {
     const response = await request(app)
-      .get("/admin/users")
+      .get("/api/users")
       .set("token", moderatorToken)
       .set("Cookie","token="+moderatorToken)
 
@@ -251,7 +251,7 @@ describe("Authenticate a user", () => {
   it("Gets 403 when a reader is trying to change toAdmin", async () => {
     const user = await userService.findByEmail(reader.email);
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", readerToken)
       .send({
         id: user.id,
@@ -266,7 +266,7 @@ describe("Authenticate a user", () => {
   it("Gets 403 when a moderator is trying to change toAdmin", async () => {
     const user = await userService.findByEmail(reader.email);
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", moderatorToken)
       .send({
         id: user.id,
@@ -281,7 +281,7 @@ describe("Authenticate a user", () => {
   it("Gets 403 when a reader is trying to change toModerator", async () => {
     const user = await userService.findByEmail(reader.email);
     const response = await request(app)
-      .patch("/admin/user")
+      .patch("/api/user")
       .set("token", readerToken)
       .send({
         id: user.id,
@@ -294,7 +294,7 @@ describe("Authenticate a user", () => {
 
   it("Gets 201 and only its own data when its a Reader", async () => {
     const response = await request(app)
-      .get("/admin/users")
+      .get("/api/users")
       .set("token", readerToken)
       .set("Cookie","token="+readerToken)
 
@@ -304,7 +304,7 @@ describe("Authenticate a user", () => {
   });
   it("Gets 403 when its not admin to delete a user", async () => {
     const response = await request(app)
-      .delete("/admin/user")
+      .delete("/api/user")
       .set("token", readerToken)
       .send({ email: "aergesargesargergaewrg" });
 

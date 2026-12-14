@@ -10,12 +10,12 @@ import {
 describe("Security Tests",()=>{
   console.log("Message: Timeout is set to 150000 so 150 Seconds usually it takes 60 to 70 seconds")
 /*
-  it("/admin/login attacks get 401 on results",async ()=>{
+  it("/api/login attacks get 401 on results",async ()=>{
 
 const { SQL_INJECTION, XSS, UNIX_COMMAND_INJECTION } = attacks;
 
 const config = {
-  endpoint: "/admin/login",
+  endpoint: "/api/login",
   method: "post",
   headers: {token:"empty"},
 };
