@@ -1,0 +1,9 @@
+NODE_ENV = "DEVELOPEMENT"
+NODE_ACTIVE_PORT = 3000
+NODE_DEV_PORT = 3000
+NODE_PRODUCTION_PORT = 8080
+SQLITE_DEV_DB = "cms_express_dev.db"
+SQLITE_PRODUCTION_DB = "cms_express.db"
+SQLITE_TEST_DB = "cms_express_test.db"
+ACTIVE_DB = ""
+ERROR_LOG_PATH = "errorLog/"
