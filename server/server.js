@@ -29,7 +29,7 @@ app.use(express.static("public"));
 app.use("/api", adminRouter);
 
 app.set("view engine", "pug");
-app.set("views", "./views");
+app.set("views", "./server/views");
 app.use("/", pugRouter)
 // without authentication
 app.get("/article", makeCallBack(findArticleById));

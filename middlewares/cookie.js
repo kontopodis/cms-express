@@ -1,4 +1,4 @@
-import jwt from "../modules/jwt/index.js"
+import jwt from "../server/modules/jwt/index.js"
 
 const CookieMiddleWare = (req, res, next) => {
 

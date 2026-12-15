@@ -1,7 +1,7 @@
 import { expect, assert } from "chai"
-import ErrorLog from "../../modules/errorLog/errorLog.js"
+import ErrorLog from "../../server/modules/errorLog/errorLog.js"
 import request from "supertest"
-import {app} from "../../server.js"
+import {app} from "../../server/server.js"
 const admin = {
   username: "admin",
   password: "1A_qwerty",

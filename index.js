@@ -1,6 +1,6 @@
-import {app} from './server.js'
+import {app} from './server/server.js'
 import 'dotenv/config'
-import db_init from './setup.js';
+import db_init from './server/setup.js';
 import {
     ipFilterMiddleware,
     rateLimitMiddleware,
@@ -22,9 +22,6 @@ import {
   }
 
 app.use(ipFilterMiddleware);
-
-
-
 db_init(process.env.ACTIVE_DB)
 
 const port  = process.env.NODE_ACTICE_PORT

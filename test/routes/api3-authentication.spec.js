@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import request from "supertest";
-import {app} from "../../server.js";
-import userService from "../../api/users/use-cases/index.js";
+import {app} from "../../server/server.js";
+import userService from "../../server/api/users/use-cases/index.js";
 
 let readerToken;
 let moderatorToken;

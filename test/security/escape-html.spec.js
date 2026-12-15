@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import esHTML from "../../modules/escapeHTML.js";
+import esHTML from "../../server/modules/escapeHTML.js";
 
 describe("escapeHTML function Test",()=>{
     it("Escaped &",()=>{

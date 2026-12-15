@@ -1,7 +1,7 @@
 import express from "express"
 const pugRouter = express.Router();
-import { findArticleById, getAllArticles } from "../api/articles/controllers/index.js";
-import esHTML from "../modules/escapeHTML.js";
+import { findArticleById, getAllArticles } from "../server/api/articles/controllers/index.js";
+import esHTML from "../server/modules/escapeHTML.js";
 pugRouter.get("/post", async (req, res) => {
     const response = await findArticleById(req);
 

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15T16:55:53.817Z",
+  "errors": [
+    "Just a test Error",
+    {
+      "timestamp": "2026-12-15T17:03:39.216Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-15T17:04:59.912Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-15T17:07:58.179Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-15T17:08:11.529Z",
+      "error": "Just a test Error"
+    }
+  ]
+}

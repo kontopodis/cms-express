@@ -1,7 +1,7 @@
-import articleDB from "../../api/articles/data-access/index.js"
+import articleDB from "../../server/api/articles/data-access/index.js"
 import {expect} from "chai"
-import modules from "../../api/modules/index.js"
-import makeArticle from "../../api/articles/article/index.js"
+import modules from "../../server/api/modules/index.js"
+import makeArticle from "../../server/api/articles/article/index.js"
 const validArticle={
     id:modules.createId(),
     authorId:modules.createId(),

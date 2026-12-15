@@ -1,5 +1,5 @@
-import makeUser from "../api/users/user/index.js"
-import Id from "../api/modules/id.js"
+import makeUser from "../server/api/users/user/index.js"
+import Id from "../server/api/modules/id.js"
 import { expect, assert } from "chai"
 
 const validUser={

@@ -1,5 +1,5 @@
-import ErrorLog from '../modules/errorLog/errorLog.js'
-import {userCache} from '../server.js'
+import ErrorLog from '../server/modules/errorLog/errorLog.js'
+import {userCache} from '../server/server.js.js'
 const makeExpressCallback = (controller)=> {
     return (req, res) => {
       const httpRequest = {
