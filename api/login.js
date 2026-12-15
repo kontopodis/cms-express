@@ -1,6 +1,6 @@
 import jwt from "../modules/jwt/index.js"
 import bcrypt from "bcrypt"
-import userDB from "../api/users/data-access/index.js"
+import userDB from "./users/data-access/index.js"
 import userService from "./users/use-cases/index.js"
 import responses from "../modules/responses.js"
 import ErrorLog from "../modules/errorLog/errorLog.js"
