@@ -16,5 +16,4 @@ then
 ```
 npm start
 ```
-
-Have fun still mulfunctioning
+ 

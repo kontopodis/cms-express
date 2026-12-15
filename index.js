@@ -27,9 +27,14 @@ db_init(process.env.ACTIVE_DB)
 const port  = process.env.NODE_ACTICE_PORT
 // Rate limit for every IP, maximum of 1 requests in 5 sec
 app.use(rateLimitMiddleware(1000, 1));
+
+// You may delete the next line
 app.listen(port, function () {
     console.log(`Running on http://localhost:${port}/`)
 });
 
+//create your app.listen() in a file higher in folder
+//and use:
+// export default app
 
 
