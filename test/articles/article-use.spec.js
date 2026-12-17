@@ -1,12 +1,6 @@
 import {expect} from "chai"
 import articleService from "../../server/api/articles/use-cases/index.js"
 import modules from "../../server/api/modules/index.js"
-import db_init from "../../server/setup.js"
-import "dotenv/config"
-process.env.ERROR_LOG_PATH = "errorLog/test/"
-process.env.ACTIVE_DB = process.env.SQLITE_TEST_DB
-
-db_init(process.env.ACTIVE_DB)
 const validArticle={
     id:modules.createId(),
     authorId:modules.createId(),
@@ -34,10 +28,11 @@ const invalidArticle={
 
     describe("Article Use Cases",()=>{
         after("clean up",async ()=>{
-            const articles = await articleService.getAllArticles()
-            articles.map((article)=>{
-                articleService.deleteArticle(article.id)
-            })
+            for (const article of [validArticle, validArticle2]) {
+                if (await articleService.getArticleById(article.id)) {
+                    await articleService.deleteArticle(article.id)
+                }
+            }
         })
         it("Should insert an article",async ()=>{
             const res = await articleService.addArticle(validArticle)
@@ -56,6 +51,6 @@ const invalidArticle={
             await articleService.addArticle(validArticle2)
             const res = await articleService.getAllArticles()
             expect(res).to.be.a("array")
-            expect(res.length).to.be.above(1)
+            expect(res.map(({ id }) => id)).to.include(validArticle2.id)
         })
     })

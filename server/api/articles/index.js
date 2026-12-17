@@ -1,5 +1,5 @@
 import express from "express"
-const app = express.Router();
+const articleRouter = express.Router();
 import makeCallBack from "../../express-callback/index.js"
 import jwtMiddleware from "../../middlewares/jwt-middlesware.js"
 
@@ -9,14 +9,14 @@ import {
   deleteArticle,
   getAllArticles,
   findArticleById
-} from "./controllers/index.js"
+} from "./controller/index.js"
  
 //Only Admins && Moderators Access
-app.post("/article", jwtMiddleware, makeCallBack(createArticle));
-app.delete("/article", jwtMiddleware, makeCallBack(deleteArticle));
-app.patch("/article", jwtMiddleware, makeCallBack(updateArticle));
+articleRouter.post("/article", jwtMiddleware, makeCallBack(createArticle));
+articleRouter.delete("/article", jwtMiddleware, makeCallBack(deleteArticle));
+articleRouter.patch("/article", jwtMiddleware, makeCallBack(updateArticle));
 
 //without authentication
-app.get("/articles", makeCallBack(getAllArticles));
-app.get("/article", makeCallBack(findArticleById));
-export default app;
+articleRouter.get("/articles", makeCallBack(getAllArticles));
+articleRouter.get("/article", makeCallBack(findArticleById));
+export default articleRouter;

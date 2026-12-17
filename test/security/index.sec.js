@@ -1,6 +1,6 @@
-import app from "../../server.js";
-import {expect} from "chai"
-import articleService from "../../api/articles/data-access"
+import { app } from "../../server/server.js";
+import { expect } from "chai";
+import articleService from "../../server/api/articles/data-access/index.js";
 import {
   SupertestSecurity,
   dataPreparation,
@@ -8,7 +8,6 @@ import {
 } from "supertest-security";
 
 describe("Security Tests",()=>{
-  console.log("Message: Timeout is set to 150000 so 150 Seconds usually it takes 60 to 70 seconds")
 /*
   it("/api/login attacks get 401 on results",async ()=>{
 
@@ -74,14 +73,10 @@ id:"py8k0qcpktamdi0i1ymdef2q"
   const tests = dataPreparation(bodyFields, template);
   
   await supertest.testQueryParams(tests,async (result)=>{
-    console.log("Results: "+result.length)
   result.map((element)=>{
     const code = element.statusCode
   expect(code).to.be.equal(400)
   })
-  
-  const articles = await articleService.findAll()
-  console.log(articles)
   })
   
   }).timeout(150000);

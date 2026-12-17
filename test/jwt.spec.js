@@ -2,7 +2,7 @@ import { expect, assert } from "chai"
 import makeUser from "../server/api/users/user/index.js"
 import Id from "../server/api/modules/id.js"
 import jwt from "../server/modules/jwt/index.js"
-import {userCache} from "../server/server.js"
+import userCache from "../server/modules/cache/user-cache.js"
 
   let validUser = {
     id: Id.createId(),

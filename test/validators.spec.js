@@ -2,7 +2,6 @@ import Pass from "../server/api/modules/password.js"
 import Id from "../server/api/modules/id.js"
 import encryptOassword from "../server/api/modules/encrypt.js"
 import bcrypt from 'bcrypt'
-import userDB from "../server/api/users/data-access/index.js"
 import makeUser from "../server/api/users/user/index.js"
 import { expect, assert } from "chai"
 import validator from "../server/api/modules/email.js"
@@ -137,19 +136,6 @@ import validators from "../server/api/modules/index.js"
   });
 
   describe("Encrypt Tests",()=>{
-    after("Cleaning up", async () => {
-      const db = userDB
-
-      let allUsers = await db.findAll();
-      if(allUsers.length > 0){
-        for(let i=0;i<allUsers.length;i++){
-          await db.deleteUserByEmail(allUsers[i].email);
-        }
-      }
-      let noneUser = await db.findAll()
-      expect(noneUser).to.be.a("array");
-      expect(noneUser.length).to.be.equal(0);
-    });
     const validUser={
       id : Id.createId(),
       username:"manos",

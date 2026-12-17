@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-16T15:21:21.392Z",
+  "errors": [
+    "Just a test Error",
+    {
+      "timestamp": "2026-12-16T16:08:23.289Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T16:11:23.462Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T16:14:47.366Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T16:17:26.592Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T16:34:44.331Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T16:46:10.390Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T16:57:23.404Z",
+      "error": "Just a test Error"
+    },
+    {
+      "timestamp": "2026-12-16T17:25:01.098Z",
+      "error": "Just a test Error"
+    }
+  ]
+}

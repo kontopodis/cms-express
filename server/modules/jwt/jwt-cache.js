@@ -1,4 +1,4 @@
-import {userCache} from "../../server.js"
+import userCache from "../cache/user-cache.js";
 const insertToken = (token, user) => {
   return userCache.set(token, user);
 };

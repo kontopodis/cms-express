@@ -47,6 +47,13 @@ async function createTables(client) {
       }
     }
   );
+    client.run(`CREATE TABLE cmsTask (id TEXT PRIMARY KEY NOT NULL, userId text not null, title text not null, description text, status text not null default 'todo', priority integer check (priority between 1 and 3),dueDate text,completedAt text,position integer not null default 0, createdOn text not null, updatedOn text,FOREIGN KEY (userId) REFERENCES cmsUser(id) ON DELETE CASCADE );`,
+    (err) => {
+      if (err) {
+        throw new Error(err)
+      }
+    }
+  );
 }
 
 async function createAdmin() {

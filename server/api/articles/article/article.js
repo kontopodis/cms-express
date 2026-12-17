@@ -5,12 +5,8 @@ const buildMakeArticle = ({ modules }) => {
     title,
     content,
     imageUrl,
-    createdOn = new Date().toLocaleString("en-GB", {
-      hour12: false,
-    }),
-    lastEditedOn = new Date().toLocaleString("en-GB", {
-      hour12: false,
-    }),
+    createdOn = new Date().toISOString(),
+    lastEditedOn = new Date().toISOString(),
   }) => {
     if (!id) {
       throw new Error("Article must have an Id");

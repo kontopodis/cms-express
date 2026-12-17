@@ -8,13 +8,11 @@ import esHTML from "./modules/escapeHTML.js";
 import {
   getAllArticles,
   findArticleById,
-} from "./api/articles/controllers/index.js";
+} from "./api/articles/controller/index.js";
 
-import NodeCache from  "node-cache" 
 import cookieParser from 'cookie-parser';
 import pugRouter from './pugRoutes/index.js';
-
-const userCache = new NodeCache( { stdTTL: 60*60, checkperiod: 60*60 } );
+import userCache from "./modules/cache/user-cache.js";
 
 const app = express();
 const corsOptions = {

@@ -21,12 +21,10 @@ const invalidArticle={
 
 describe("Articles Database Tests",()=>{
     after(async ()=>{
-        const articles = await articleDB.findAll()
-        for (let i=0;i<articles.length;i++){
-            await articleDB.deleteArticle(articles[i].id)
+        if (await articleDB.findById(validArticle.id)) {
+            await articleDB.deleteArticle(validArticle.id);
         } 
-        const ar = await articleDB.findAll()
-        expect(ar).to.be.empty
+        expect(await articleDB.findById(validArticle.id)).to.equal(undefined);
     })
     it("should insert an article",async ()=>{
  

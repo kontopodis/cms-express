@@ -9,26 +9,20 @@ import {
   getUsers,
   removeUser,
   updateUser,
-} from "./users/controllers/index.js"
-import articlesRouter from "./articles/index.js"
+} from "./users/controller/index.js"
+import articleRouter from "./articles/index.js"
 import reportsRouter from "./reports/index.js"
+import taskRouter from "./task/index.js"
 
 
-app.use("/",articlesRouter)
+app.use("/",articleRouter)
 app.use("/",reportsRouter)
+app.use("/",taskRouter)
 
 // without authentication
 app.post("/login", makeCallBack(login));
 app.post("/user", makeCallBack(createUser));
-app.post("/check",async (req,res)=>{
-  const response = await login(req)  
-  if(response.statusCode === 200){
-    res.cookie("token",response.body.token)
-    res.redirect("/")
-  }else{
-    res.send(response)
-  }
-})
+
 
 //Only Admins access
 app.get("/users",jwtMiddleware, makeCallBack(getUsers));

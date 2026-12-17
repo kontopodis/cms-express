@@ -6,48 +6,18 @@ import makeUser from "../server/api/users/user/index.js"
   describe("Database Tests", () => {
     after("Cleaning up", async () => {
       const db = userDB
-
-      let allUsers = await db.findAll();
-      if(allUsers.length > 0){
-        for(let i=0;i<allUsers.length;i++){
-          await db.deleteUserByEmail(allUsers[i].email);
-        }
-      }
-      let noneUser = await db.findAll()
-      expect(noneUser).to.be.a("array");
-      expect(noneUser.length).to.be.equal(0);
+      await db.deleteUserByEmail(validUser.email);
+      expect(await db.findByEmail(validUser.email)).to.equal(undefined);
     });
+    const suffix = Id.createId().toString();
     const validUser = {
-      id: Id.createId().toString(),
-      username: "manos",
+      id: suffix,
+      username: `data-test-${suffix}`,
       password: "1_aAhsbx2",
       createdOn: Date.now().toString(),
       role: "admin",
       salt: "active",
-      email: "asd@gmail.com",
-      lastLogin: Date.now().toString(),
-    };
-
-    //same id
-    let sameIdUser = {
-      id: validUser.id,
-      username: "maria",
-      password: "1_aAhsbx2",
-      createdOn: Date.now().toString(),
-      role: "moderator",
-      salt: "active",
-      email: "artu@gmail.com",
-      lastLogin: Date.now().toString(),
-    };
-    //same email
-    let sameEmailUser = {
-      id: Id.createId().toString(),
-      username: "nikos",
-      password: "1_aAhsbx2",
-      createdOn: Date.now().toString(),
-      role: "moderator",
-      salt: "active",
-      email: "asd@gmail.com",
+      email: `data-test-${suffix}@example.com`,
       lastLogin: Date.now().toString(),
     };
 
