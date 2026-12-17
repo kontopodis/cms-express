@@ -1,3 +1,4 @@
+/** Creates database operations for user records using the supplied DB factory. */
 const userMakeDB = (makeDB) => {
   const findAll = async () => {
     let db = await makeDB();
@@ -32,6 +33,7 @@ const userMakeDB = (makeDB) => {
   const addUser = async (user) => {
 
         let db = await makeDB();
+      // Bind entity values by name so user data remains separate from the SQL text.
         let sql = `INSERT INTO cmsUser
       (id,username,password,createdOn,role,email,lastLogin) 
       VALUES(:id,:username,:password,:createdOn,:role,:email,:lastLogin)`;
@@ -52,6 +54,7 @@ const userMakeDB = (makeDB) => {
   };
   const updateUserById = async ( user) => {
     let db = await makeDB();
+    // Persist the current entity values for the row identified by its ID.
     let sql = `update cmsUser set username= :username, password= :password ,role= :role, email = :email, lastLogin = :lastLogin where id= :id`  
     let obj = {
       ":id":user.getId(),

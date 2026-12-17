@@ -1,3 +1,4 @@
+/** Parses article HTML and inserts its body markup into the element with the given ID. */
 function contentParser(content , div) {
  
     const parser = new DOMParser()

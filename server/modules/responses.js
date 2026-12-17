@@ -1,3 +1,4 @@
+/** Shared immutable HTTP response values used by API controllers and use cases. */
 const responses = Object.freeze({
     ok:{
         statusCode:200,

@@ -46,9 +46,7 @@ export default function App() {
     paths:paths(port)
   }
 
-
-
-
+  // Keep the session token and user details in shared state for protected screens.
   const connectApi = (email, password) => {
     axios.post(contextController.paths.login, {
       password: password,
@@ -68,6 +66,7 @@ export default function App() {
   }
 
   const logOut = () => {
+    // Clear session state so the route guard returns the user to the login screen.
     setAuthenticated(false)
     setUser([])
 
@@ -77,6 +76,7 @@ export default function App() {
 
   return <Routes>
     <Route path="/" element={authenticated ? <Navigate to="/main" /> : <Login ct = {contextController} onLogin={connectApi} />} />
+    {/* Render the application shell only while the user is authenticated. */}
     <Route element={authenticated ? <Shell ct = {contextController} onLogout={logOut} /> : <Navigate to="/" />}>
       <Route path="/articles" element={<Articles ct ={contextController} />} />
       <Route path="/articles/new" element={<ArticleForm ct ={contextController} usecase="new" />} />

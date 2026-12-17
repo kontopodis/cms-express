@@ -1,6 +1,9 @@
 import axios from "axios"
+
+/** API helpers for article reads and mutations used by frontend components. */
 const GetAllArticles = async (ct) => {
   return await axios.get(ct.paths.articles).then((res) => {
+    // The existing API response is parsed from Axios' underlying XHR response text.
     const articles = JSON.parse(res.request.response)
     return (articles)
 
@@ -17,6 +20,7 @@ const AddArticle = async (ct, title, content, imgurl) => {
     content: content,
     imageUrl: imgurl,
   }
+  // Attach the signed-in user's token to article mutations.
   axios.defaults.headers = { token: ct.token }
   return await axios.post(ct.paths.article, article
   ).then((res) => {

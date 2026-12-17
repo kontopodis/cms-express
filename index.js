@@ -6,6 +6,7 @@ import {
     rateLimitMiddleware,
   } from "api-security-middleware";
 
+// Select database, port, and error-log paths from the requested runtime mode.
   process.argv.forEach((arg)=>{
     process.env.NODE_ENV = arg
   })
@@ -22,6 +23,7 @@ import {
   }
 
 app.use(ipFilterMiddleware);
+// Initialize the selected SQLite database before accepting requests.
 db_init(process.env.ACTIVE_DB)
 
 const port  = process.env.NODE_ACTICE_PORT
@@ -29,6 +31,7 @@ const port  = process.env.NODE_ACTICE_PORT
 app.use(rateLimitMiddleware(1000, 1));
 
 // You may delete the next line
+// Start the HTTP server using the port selected above.
 app.listen(port, function () {
     console.log(`Running on http://localhost:${port}/`)
 });

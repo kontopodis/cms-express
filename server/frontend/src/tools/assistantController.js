@@ -2,9 +2,11 @@ import ollama from "ollama"
 import ArticleController from "./articleController"
 import axios from "axios"
 
+/** Generates an article title and then its HTML body with the selected Ollama model. */
 const randomArticles = async (ct, selectedModel) =>{
     console.log("Random Articles CLicked")
 
+// Generate the title first so the subsequent content request can use it as context.
 const title = await ollama.chat({
   model: selectedModel,
   messages: [{ role: 'user', content: 'Give me a random title for an article. Dont give any HTML tags or any thinking. Just give back the title as a response of yours' }],

@@ -1,3 +1,7 @@
+/**
+ * Builds article entities with validated identity and required content fields.
+ * The returned interface is frozen, while its setters update captured state.
+ */
 const buildMakeArticle = ({ modules }) => {
   const makeArticle = ({
     id = modules.createId(),
@@ -8,6 +12,7 @@ const buildMakeArticle = ({ modules }) => {
     createdOn = new Date().toISOString(),
     lastEditedOn = new Date().toISOString(),
   }) => {
+    // Validate the article's identifier and required fields before exposing the entity.
     if (!id) {
       throw new Error("Article must have an Id");
     }

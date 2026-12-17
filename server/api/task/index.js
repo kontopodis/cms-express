@@ -16,6 +16,7 @@ import {
   updateTaskStatus,
 } from "./controller/index.js";
 
+// Adapt task controller handlers to Express and register their HTTP routes.
 const taskRouter = express.Router();
 
 taskRouter.post("/task", makeCallBack(createTask));

@@ -1,5 +1,7 @@
 import responses from "../../../modules/responses.js"
 import { addUser} from "../use-cases/index.js";
+import ErrorLog from "../../../modules/error-log.js"
+
 const makeCreateUser = () => {
   return async function createUser (httpRequest) {
     try {

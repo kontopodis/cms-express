@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken"
 import ErrorLog from "../errorLog/errorLog.js";
 
+/** Creates a signed access token containing the user's ID and email. */
 const generateAccessToken = (user) => {
   const payload = {
     id: user.id,
@@ -15,6 +16,10 @@ const generateAccessToken = (user) => {
   return jwt.sign(payload, secret, options);
 };
 
+/**
+ * Verifies an access token and returns either its decoded payload or an error message.
+ * Verification failures are also recorded in the application error log.
+ */
 const verifyAccessToken = (token) => {
   const secret =
     process.env.JWT_KEY ||

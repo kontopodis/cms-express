@@ -3,13 +3,15 @@ import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import modules from "../../modules/index.js"
 import {findAll , findById ,findByRole} from "../use-cases/index.js"
+
+/** Creates a controller that returns a role-appropriate user list without passwords. */
 const makeGetUsers = () => {
   return async function getUsers (httpRequest){
     const token = httpRequest.headers.token
     const user = jwt.getTokensUser(token)
 
     if(user.role === "admin"){
-     
+      // Administrators can view all users.
       try {
 
         const payload = await findAll();
@@ -32,6 +34,7 @@ const makeGetUsers = () => {
       }
     } else if (user.role === "moderator") 
       {
+      // Moderators can view reader accounts only.
       try {
         
         const payload = await findByRole("reader");
@@ -59,6 +62,7 @@ const makeGetUsers = () => {
     }
     else if (user.role === "reader") 
       {
+      // Readers can view only their own account.
       try {
         
         const payload = await findById(user.id);

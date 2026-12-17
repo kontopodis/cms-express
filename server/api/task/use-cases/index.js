@@ -13,6 +13,7 @@ import makeIsTaskOwner from "./isTaskOwner.js";
 import makeUpdatePositionById from "./updatePositionById.js";
 import makeUpdateStatusById from "./updateStatusById.js";
 
+// Bind each task use case to the shared task database adapter.
 const addTask = makeAddTask(taskDB);
 const findAll = makeFindAllTasks(taskDB);
 const findById = makeFindTaskById(taskDB);

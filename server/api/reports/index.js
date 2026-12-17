@@ -4,7 +4,7 @@ import makeCallBack from "../../express-callback/index.js"
 import jwtMiddleware from "../../middlewares/jwt-middlesware.js"
 import reportController from "./controllers/index.js";
 
-// Only Admins have access
+// Require an authenticated session; the controllers further restrict reports to admins.
 app.get("/cache",jwtMiddleware,makeCallBack(reportController.getCacheReport))
 app.get("/logs",jwtMiddleware,makeCallBack(reportController.getLogReport))
 

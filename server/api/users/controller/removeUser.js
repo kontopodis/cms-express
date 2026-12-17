@@ -2,6 +2,8 @@ import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import {deleteUser} from "../use-cases/index.js"
 import ErrorLog from "../../../modules/errorLog/errorLog.js";
+
+/** Creates a controller that allows administrators to remove users by email. */
 const makeRemoveUser = () => {
     return async function removeUser (httpRequest){
       const headers = {
@@ -15,6 +17,7 @@ const makeRemoveUser = () => {
 
         return responses.badRequest
       }else  if(user.role === "admin"){
+        // Restrict account deletion to administrators.
        
         try {
   

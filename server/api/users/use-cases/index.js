@@ -7,7 +7,7 @@ import makeUpdateUser from "./update-user.js"
 import userDB from "../data-access/index.js"
 import makeFindUserByRole from "./find-by-role.js"
 
-
+// Bind user use cases to the shared database adapter and expose a frozen service API.
 const addUser = makeAddUser({userDB})
 const findAll = makeFindAll({userDB})
 const findById = makeFindUserById({userDB})

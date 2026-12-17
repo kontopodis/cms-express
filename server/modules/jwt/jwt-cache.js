@@ -1,4 +1,6 @@
 import userCache from "../cache/user-cache.js";
+
+// Store the user associated with each issued token for server-side session checks.
 const insertToken = (token, user) => {
   return userCache.set(token, user);
 };

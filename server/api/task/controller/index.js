@@ -13,6 +13,7 @@ import makeUpdateTask from "./updateTask.js";
 import makeUpdateTaskPosition from "./updateTaskPosition.js";
 import makeUpdateTaskStatus from "./updateTaskStatus.js";
 
+// Compose HTTP handlers by injecting the task service operations they delegate to.
 const createTask = makeCreateTask(taskService.addTask);
 const getAllTasks = makeGetAllTasks(taskService.findAll);
 const getTaskById = makeGetTaskById(taskService.findById);

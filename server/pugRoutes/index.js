@@ -9,6 +9,7 @@ pugRouter.get("/post", async (req, res) => {
     let article = response.body
     
 
+    // Restore escaped article markup for the server-rendered article template.
     let es_content = esHTML.unescape(article.content)
 
     article.content = es_content

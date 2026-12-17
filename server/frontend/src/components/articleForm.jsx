@@ -5,6 +5,7 @@ import ArticleController from "../tools/articleController";
 
 function ArticleForm({ ct , usecase}) {
   const { id } = useParams(), navigate = useNavigate();
+  // An ID in the route selects an article already loaded into shared state.
   const existing = ct.articles.find(a => a.id === id);
   const [title, setTitle] = useState(existing?.title || "");
   const [body, setBody] = useState(existing?.content);
@@ -30,6 +31,7 @@ function ArticleForm({ ct , usecase}) {
   function submit(e) {
     e.preventDefault();
     if (title === "" || body === "") { } else {
+      // The form mode determines whether to create a new record or update the selected one.
       if (usecase == "new") { newArticle() }
       else if (usecase == "update") { updateArticle() }
       navigate("/articles");

@@ -16,6 +16,7 @@ const navigate = useNavigate()
 
   useEffect(()=>{
       if (update === "true"){
+   // The route flag triggers a refresh after user mutations, then resets to avoid repeat loads.
  // can be better made
  // good for now but i have to make it better next time
    UserController.GetUsers(ct).then((res)=>{

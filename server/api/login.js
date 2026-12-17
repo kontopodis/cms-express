@@ -4,6 +4,8 @@ import userDB from "./users/data-access/index.js"
 import userService from "./users/use-cases/index.js"
 import responses from "../modules/responses.js"
 import ErrorLog from "../modules/errorLog/errorLog.js"
+
+/** Authenticates credentials and returns a cached access token for the user. */
 const login = async (httpRequest) => {
       const headers = {
         "Content-Type": "application/json",
@@ -16,6 +18,7 @@ const login = async (httpRequest) => {
         if(!emailJS || !pass){
             return responses.badRequest
         }else{
+          // Normalize email so login lookup is case-insensitive and whitespace-tolerant.
           let emailL = emailJS.toLowerCase() 
           let email = emailL.trim()
           
@@ -29,10 +32,12 @@ const login = async (httpRequest) => {
                 return responses.notAthenticated
             }else{
 
+              // Compare the submitted password with the stored password hash.
                 let match = await bcrypt.compare(pass,user.password)
                 
                 if(match){
                     let token = jwt.generateToken(user)
+                  // Cache the token and update the user's last-login record.
                     jwt.insertToken(token,user)
                     let update = {
                       case:"login",
@@ -41,6 +46,7 @@ const login = async (httpRequest) => {
 
                    const upd = await userService.updateUser(update)
                     
+                    // Replace the password field before returning user details to the client.
                     let withHiddenData = user
                     withHiddenData.password = "HasBeenRemoved"
                     

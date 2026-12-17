@@ -2,6 +2,8 @@ import jwt from "../../../modules/jwt/index.js"
 import responses from "../../../modules/responses.js"
 import {updateUser as updateUserUC} from "../use-cases/index.js"
 import ErrorLog from "../../../modules/errorLog/errorLog.js";
+
+/** Creates a controller for role changes and self-service user profile updates. */
 const makeUpdateUser = () => {
   return async function updateUser (httpRequest){
     const headers = {
@@ -22,6 +24,7 @@ const makeUpdateUser = () => {
           setting === "toReader"
         ) {
  
+          // Only administrators may change another user's role, selected by email.
           if (user.role === "admin" && email) {
             const updateCase = {
               email: email,
@@ -40,6 +43,7 @@ const makeUpdateUser = () => {
           setting === "password" ||
           setting === "username"
         ) {
+          // Profile changes always target the authenticated user's own ID.
           const updateCase = {
             id: user.id,
             case: setting,

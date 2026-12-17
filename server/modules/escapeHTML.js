@@ -1,3 +1,4 @@
+/** Encodes HTML-significant characters so text can be stored or rendered safely. */
 const escape = (html) =>{
     let res = html.replaceAll("&" , "&amp;")
         .replaceAll("<" , "&lt;")
@@ -8,6 +9,7 @@ const escape = (html) =>{
   return res
 }
 
+/** Decodes the character entities produced by escape. */
 const unescape = (html) =>{
   
  let unescaped =  html.replaceAll("&lt;" , "<")

@@ -1,4 +1,5 @@
 
+/** Builds the frontend's API URLs from the currently selected local server port. */
 const paths =(port=3000)=>{
 const root = "http://localhost:" + port// <-- Remember to change this
 const articles = root + "/api/articles"

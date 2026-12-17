@@ -1,5 +1,6 @@
 
 
+/** Creates validated user entities with controlled updates through their public methods. */
 const buildMakeUser = ({modules} ) => {
  const  makeUser = ({
     id = modules.createId(),
@@ -14,6 +15,7 @@ const buildMakeUser = ({modules} ) => {
       hour12: false,
     }),
   }) => {
+    // Validate identity, credentials, role, and email before exposing the entity.
     if (!modules.isValidId(id)) {
       throw new Error("User must have a valid id.");
     }
@@ -34,6 +36,7 @@ const buildMakeUser = ({modules} ) => {
     }
 
 
+    // Freeze the interface; its methods update the private values captured above.
     return Object.freeze({
       getId: () => id,
       getUsername: () => username,

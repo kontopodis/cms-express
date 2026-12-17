@@ -15,6 +15,7 @@ import pugRouter from './pugRoutes/index.js';
 import userCache from "./modules/cache/user-cache.js";
 
 const app = express();
+// Configure cross-origin access, cookies, and body parsing before mounting routes.
 const corsOptions = {
   origin: "*"
 }
@@ -24,6 +25,7 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true })); 
 
 app.use(express.static("public"));
+// Mount JSON APIs separately from the server-rendered Pug pages.
 app.use("/api", adminRouter);
 
 app.set("view engine", "pug");
