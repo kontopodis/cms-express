@@ -8,8 +8,7 @@
     "test": "mocha --require ./test/setup.cjs \"test/**/*.spec.js\"",
     "security": "mocha --require ./test/setup.cjs \"test/**/*.sec.js\"",
     "dev": "nodemon index.js DEVELOPEMENT",
-    "start": "node index.js PRODUCTION",
-    "setup": "node setup.js"
+    "start": "node index.js PRODUCTION"
   },
   "author": "Kontopodis Emmanouil",
   "license": "SEE LICENSE IN LICENSE.TXT",
