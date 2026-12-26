@@ -1,5 +1,6 @@
 import {app} from './server/server.js'
 
+const port  = process.env.NODE_ACTICE_PORT
 // You may delete the next line
 // Start the HTTP server using the port selected above.
 app.listen(port, function () {

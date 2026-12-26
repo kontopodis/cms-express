@@ -4,6 +4,7 @@
   "description": "A simple CMS",
   "type": "module",
   "main": "index.js",
+
   "scripts": {
     "test": "mocha --require ./test/setup.cjs \"test/**/*.spec.js\"",
     "security": "mocha --require ./test/setup.cjs \"test/**/*.sec.js\"",

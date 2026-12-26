@@ -1,11 +1,12 @@
-div(class="menu")
+script(type="text/javascript" crossorigin src="js/signBut.js")
+div(class="menu" onmouseenter="SignBut()")
     a(class="menubtn" ,href="/", rel="noopener noreferrer") Home
     a(class="menubtn" ,href="/blog", rel="noopener noreferrer") Blog
     a(class="menubtn" ,href="/about", rel="noopener noreferrer") About
-    div(class="dropdown")
-        button(class="dropbtn") ...
-            div(class="dropdown-content")
-                a(href="/signin", rel="noopener noreferrer") Sign In
-                a(href="#", rel="noopener noreferrer") Backend
-                a(href="#", rel="noopener noreferrer") Other
+    a(class="menubtn" ,href="/js/todo/", rel="noopener noreferrer") Todo
+    div(class="dropdown"  )
+        button(class="dropbtn" ) ...
+            div(class="dropdown-content" id="dropdown-content")
+
+
 

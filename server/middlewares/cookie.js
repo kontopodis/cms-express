@@ -5,6 +5,8 @@ const CookieMiddleWare = (req, res, next) => {
   
   let cookie = req.cookies
 
+  req.headers.token = cookie.token
+
     next()
 };
 

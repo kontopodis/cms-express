@@ -1,0 +1,1003 @@
+{
+  "date": "2026-12-26T12:43:51.190Z",
+  "errors": [
+    {
+      "name": "EKEYTYPE",
+      "errorcode": "EKEYTYPE",
+      "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+      "data": {
+        "type": "undefined"
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.197Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.202Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.207Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.213Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.217Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.221Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.226Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.231Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.236Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.241Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.246Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:43:51.251Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.588Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.596Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.601Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.607Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.612Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.618Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.623Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.628Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.633Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.639Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.643Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.648Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:51:23.654Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.579Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.587Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.593Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.599Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.605Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.611Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.618Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.623Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.629Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.634Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.640Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.648Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:00.652Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.609Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.615Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.622Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.627Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.632Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.638Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.644Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.649Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.653Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.660Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.665Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.671Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:53:55.677Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.287Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.300Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.306Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.317Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.326Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.334Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.341Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.348Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.356Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.362Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.369Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.376Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:54:49.384Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.055Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.062Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.067Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.072Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.078Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.083Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.088Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.094Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.099Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.103Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.110Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.115Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:02.119Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.400Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.408Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.414Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.422Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.428Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.434Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.441Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.447Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.454Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.460Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.469Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.474Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-26T12:57:38.478Z",
+      "error": {
+        "name": "EKEYTYPE",
+        "errorcode": "EKEYTYPE",
+        "message": "The key argument has to be of type `string` or `number`. Found: `undefined`",
+        "data": {
+          "type": "undefined"
+        }
+      }
+    }
+  ]
+}

@@ -18,13 +18,24 @@ const makeAddTask = (taskDB) => {
    * @returns {Promise<boolean>} True when one row was inserted; false otherwise.
    */
   const addTask = async (taskData) => {
-    const task = makeTask(taskData);
+        console.log(taskData)
+var task = null;
+        try{
+task = makeTask(taskData);
+  }
+  catch (e){
+    console.log("error",e)
+  }
+    
+
+
     const res = await taskDB.addTask(task);
-    if (res.changes === 1) {
+      console.log(res)
+     if (res.changes === 1) {
       return true;
     } else {
       // Record an unexpected insert result for diagnosis.
-      ErrorLog.newError(res);
+      //ErrorLog.newError(res);
       return false;
     }
   };
