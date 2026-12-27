@@ -4,7 +4,6 @@
   "description": "A simple CMS",
   "type": "module",
   "main": "index.js",
-
   "scripts": {
     "test": "mocha --require ./test/setup.cjs \"test/**/*.spec.js\"",
     "security": "mocha --require ./test/setup.cjs \"test/**/*.sec.js\"",
@@ -27,6 +26,7 @@
     "node-cache": "^5.1.2",
     "nodemon": "^3.0.2",
     "password-validator": "^5.3.0",
+    "pmx": "^1.6.8",
     "pug": "^3.0.2",
     "sqlite": "^5.1.1",
     "sqlite3": "^6.0.1"
@@ -41,4 +41,5 @@
     "sqlite3@6.0.1": true,
     "bcrypt@5.1.1": true
   }
+  
 }

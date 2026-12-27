@@ -18,10 +18,19 @@ import db_init from './setup.js';
 import {rateLimitMiddleware} from "api-security-middleware";
 import CorsMiddleware from "./middlewares/corsMiddleware.js";
 import CookieMiddleWare from "./middlewares/cookie.js";
+import probe from 'pmx/probe'
 const app = express();
 // Select database, port, and error-log paths from the requested runtime mode.
   
     process.env.NODE_ENV = process.argv[2]
+    
+
+probe.metric({
+  name    : 'NODE_ENV',
+  value   : function() {
+    return process.env.NODE_ENV
+  }
+})
   
 
   if(process.env.NODE_ENV === "DEVELOPEMENT"){
