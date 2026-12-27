@@ -36,6 +36,10 @@ pugRouter.get("/signup",(req,res)=>{
     res.render("signup")
 })
 
+pugRouter.get("/todo",(req,res)=>{
+    res.render("todo")
+})
+
 pugRouter.post("/signupform",async (req,res)=>{
     // Handle signup form submission
     const response = await userController.createUser(req)
@@ -48,7 +52,7 @@ pugRouter.post("/signupform",async (req,res)=>{
 pugRouter.post("/check",async (req,res)=>{
   const response = await login(req)  
   if(response.statusCode === 200){
-    
+    res.cookie("token",response.body.token)    
     res.redirect("/")
   }else{
     res.send(response)

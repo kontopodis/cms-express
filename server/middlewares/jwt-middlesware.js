@@ -4,7 +4,7 @@ import jwt from "../modules/jwt/index.js"
 const jwtMiddleware = (req, res, next) => {
 
   let token = req.cookies.token
-
+    console.log(token)
   if (!token) {
     forbitenResponse(res);
 
@@ -17,7 +17,7 @@ const jwtMiddleware = (req, res, next) => {
   
 
     if (cachedUser && validToken) {
-    
+
       next();
     } else {
 

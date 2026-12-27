@@ -1,4 +1,10 @@
- a{
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a{
     color:#111111;
     text-decoration: none;
     font-weight: bolder;
@@ -15,91 +21,257 @@
   }
 
 .body{
-  font-family:monospace;
-  color: #111111;
-  background-color: whitesmoke;
-  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: whitesmoke;
+  background-color: #111111;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(10px, 2vw, 24px);
 }
 
 .menu{
-margin: auto;
-width: 100%;
-justify-content: left;
-display: flex;
-background-color: #6082B6;
-border-radius: 15px;
-      
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  margin: 0 auto 24px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: whitesmoke;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
 
+.menu-toggle,
+.menu-toggle-label {
+  display: none;
+}
+
+.menu-links {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .dropbtn {
-    background-color: #6082B6;
-    
-    color: white;
-    padding: 16px;
-    font-size: 16px;
-    border: none;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #111111;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menubtn{
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #111111;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.menubtn:hover,
+.menubtn:focus-visible,
+.dropbtn:hover,
+.dropbtn:focus-visible {
+  background-color: #252525;
+  color: whitesmoke;
+}
+
+.menubtn:focus-visible,
+.dropbtn:focus-visible,
+.dropdown-content a:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.dropdown {
+  position: relative;
+  margin-left: auto;
+  display: inline-flex;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  display: none;
+  min-width: 176px;
+  padding: 6px;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  border-radius: 10px;
+  background-color: whitesmoke;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #111111;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover,
+.dropdown-content a:focus-visible {
+  background-color: #252525;
+  color: whitesmoke;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+  display: block;
+}
+
+@media (max-width: 520px) {
+  .body {
+    padding: 10px;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .menu-toggle {
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .menu-toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #111111;
+    font-weight: 600;
     cursor: pointer;
-
   }
 
-  .menubtn{
-    border-radius: 15px;
-      background-color: #6082B6;
-      color: white;
-      padding: 16px;
-      font-size: 16px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
- 
-   
-    
-  }
-  .menubtn:hover{
+  .menu-toggle-label:hover,
+  .menu-toggle:focus-visible + .menu-toggle-label {
     background-color: #252525;
+    color: whitesmoke;
   }
-  
-  .dropdown {
-    background-color: #6082B6;
-    position: absolute;
-    right: 5%;
-    align-self: flex-end;    
-    display: inline-block;
+
+  .menu-toggle:focus-visible + .menu-toggle-label {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
   }
-  
-  .dropdown-content {
+
+  .menu-toggle-icon {
+    display: grid;
+    gap: 4px;
+  }
+
+  .menu-toggle-icon span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform 160ms ease, opacity 160ms ease;
+  }
+
+  .menu-toggle:checked + .menu-toggle-label .menu-toggle-icon span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle:checked + .menu-toggle-label .menu-toggle-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked + .menu-toggle-label .menu-toggle-icon span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .menu-links {
     display: none;
-    position: absolute;
-    right: 0%;
-    background-color: #6082B6;
-    min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(17, 17, 17, 0.12);
   }
-  
-  .dropdown-content a {
-    color:#f1f1f1;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
+
+  .menu-toggle:checked ~ .menu-links {
+    display: flex;
   }
-  
-  .dropdown-content a:hover {
-    background-color: #252525;
+
+  .menubtn {
+    width: 100%;
+    text-align: left;
   }
-  
-  .dropdown:hover .dropdown-content {
-    display: block;
+
+  .dropdown {
+    width: 100%;
+    margin-left: 0;
   }
-  
-  .dropdown:hover .dropbtn {
-    background-color: #252525;
+
+  .dropbtn {
+    width: 100%;
+    text-align: left;
+  }
+
+  .dropdown-content {
+    position: static;
+    min-width: 0;
+    width: 100%;
+    margin-top: 4px;
+    box-shadow: none;
   }
 
   .article {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .article img,
+  .article video,
+  .article iframe {
+    max-width: 100%;
+  }
+
+  .nav-link {
+    position: static;
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  .footer {
+    margin: 24px 0 0;
+    padding: 8px 0;
+  }
+
+  .footer-info {
+    padding: 18px;
+  }
+}
+
+  .article {
     padding: 1%;
-    background-color: #f9f9f9;
+    background-color: #111111;
+    color:whitesmoke;
   }
 
   .nav-link{
@@ -114,12 +286,13 @@ border-radius: 15px;
   }
 
   .footer-info{
-    background-color: #6082B6;
+    background-color: whitesmoke;
     padding: 25px;
     border-radius: 20px;
     display: block;
-    color:#f1f1f1;
+    color:#111111;
     width: 100%;
+    min-width: 0;
   }
 
 

@@ -1,11 +1,19 @@
 script(type="text/javascript" crossorigin src="js/signBut.js")
-div(class="menu" onmouseenter="SignBut()")
-    a(class="menubtn" ,href="/", rel="noopener noreferrer") Home
-    a(class="menubtn" ,href="/blog", rel="noopener noreferrer") Blog
-    a(class="menubtn" ,href="/about", rel="noopener noreferrer") About
-    a(class="menubtn" ,href="/js/todo/", rel="noopener noreferrer") Todo
-    div(class="dropdown"  )
-        button(class="dropbtn" ) ...
+nav(class="menu" aria-label="Main navigation" onmouseenter="SignBut()")
+    input(type="checkbox" class="menu-toggle" id="menu-toggle" aria-label="Show navigation links")
+    label(class="menu-toggle-label" for="menu-toggle")
+
+        span(class="menu-toggle-icon" aria-hidden="true")
+            span
+            span
+            span
+    div(class="menu-links")
+        a(class="menubtn" href="/" rel="noopener noreferrer") Home
+        a(class="menubtn" href="/blog" rel="noopener noreferrer") Blog
+        a(class="menubtn" href="/about" rel="noopener noreferrer") About
+        a(class="menubtn" href="/todo" rel="noopener noreferrer") Todo
+        div(class="dropdown")
+            button(class="dropbtn" type="button" aria-label="Account options" aria-controls="dropdown-content" onfocus="SignBut()") Account
             div(class="dropdown-content" id="dropdown-content")
 
 

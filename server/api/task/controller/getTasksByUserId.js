@@ -1,5 +1,5 @@
 import responses from "../../../modules/responses.js";
-
+import jwt from "../../../modules/jwt/index.js";
 /**
  * Creates a controller that retrieves tasks for a user.
  *
@@ -8,7 +8,10 @@ import responses from "../../../modules/responses.js";
  */
 const makeGetTasksByUserId = (findByUserId) => {
   return async function getTasksByUserId(httpRequest) {
-    const userId = httpRequest.query?.userId;
+    const token = httpRequest.headers.token;
+    const user = jwt.getTokensUser(token);
+    const userId = user.id
+    console.log(token, user)
     if (!userId) {
       return responses.badRequest;
     }
