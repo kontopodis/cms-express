@@ -36,9 +36,6 @@ pugRouter.get("/signup",(req,res)=>{
     res.render("signup")
 })
 
-pugRouter.get("/todo",(req,res)=>{
-    res.render("todo")
-})
 
 pugRouter.post("/signupform",async (req,res)=>{
     // Handle signup form submission
