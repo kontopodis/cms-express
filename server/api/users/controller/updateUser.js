@@ -6,9 +6,7 @@ import ErrorLog from "../../../modules/errorLog/errorLog.js";
 /** Creates a controller for role changes and self-service user profile updates. */
 const makeUpdateUser = () => {
   return async function updateUser (httpRequest){
-    const headers = {
-      "Content-Type": "application/json",
-    };
+
     try {
       const email = httpRequest.body.email;
       const setting = httpRequest.body.case;
