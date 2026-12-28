@@ -28,7 +28,6 @@ const makeCreateTask = (addTask) => {
       updatedAt: new Date().toISOString(),
     }
     const created = await addTask(tempTask);
-    console.log(created)
     return created ? responses.created : responses.internalError;
   };
 };

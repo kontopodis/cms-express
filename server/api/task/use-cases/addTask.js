@@ -18,7 +18,7 @@ const makeAddTask = (taskDB) => {
    * @returns {Promise<boolean>} True when one row was inserted; false otherwise.
    */
   const addTask = async (taskData) => {
-        console.log(taskData)
+     
 var task = null;
         try{
 task = makeTask(taskData);
@@ -30,7 +30,7 @@ task = makeTask(taskData);
 
 
     const res = await taskDB.addTask(task);
-      console.log(res)
+   
      if (res.changes === 1) {
       return true;
     } else {

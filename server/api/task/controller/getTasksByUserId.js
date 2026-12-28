@@ -11,7 +11,7 @@ const makeGetTasksByUserId = (findByUserId) => {
     const token = httpRequest.headers.token;
     const user = jwt.getTokensUser(token);
     const userId = user.id
-    console.log(token, user)
+
     if (!userId) {
       return responses.badRequest;
     }

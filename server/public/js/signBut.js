@@ -1,6 +1,5 @@
 function SignBut() {
     cookie = document.cookie
-    console.log(cookie)
     if (cookie) {
         document.getElementById("dropdown-content").innerHTML = '<a href="/signout" rel="noopener noreferrer">Sign Out</a>'
     } else {

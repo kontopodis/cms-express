@@ -6,3 +6,4 @@ if (!process.env.SQLITE_TEST_DB) {
 
 process.env.ACTIVE_DB = process.env.SQLITE_TEST_DB;
 process.env.ERROR_LOG_PATH = "errorLog/test/";
+process.env.NODE_ENV = "test";

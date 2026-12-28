@@ -4,32 +4,25 @@ import sqlite3 from "sqlite3";
 import { open } from "sqlite";
 import modules from "../../server/api/modules/index.js";
 import { app } from "../../server/server.js";
+import {
+  createAuthenticatedTestUser,
+  deleteAuthenticatedTestUsers,
+} from "../helpers/auth-fixtures.js";
 
 describe("taskRouter", () => {
   let db;
+  let user;
+  let otherUser;
   let userId;
   let otherUserId;
 
-  const insertTestUser = async (id) => {
-    const now = new Date().toISOString();
-    await db.run(
-      `INSERT INTO cmsUser
-        (id, username, password, email, createdOn, role, lastLogin)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      id,
-      `task-router-${id}`,
-      "test-password-placeholder",
-      `${id}@example.com`,
-      now,
-      "reader",
-      now
-    );
-  };
+  const authenticatedRequest = (method, path, account = user) =>
+    request(app)[method](path).set("Cookie", `token=${account.token}`);
 
   const taskData = (overrides = {}) => ({
     id: modules.createId(),
     userId,
-    title: "Task router test",
+    title: `Task router test ${modules.createId()}`,
     description: "Created by the task router test suite",
     status: "todo",
     priority: 2,
@@ -40,23 +33,36 @@ describe("taskRouter", () => {
 
   const createTask = async (overrides = {}) => {
     const task = taskData(overrides);
-    const response = await request(app).post("/api/task").send(task);
+    const account = task.userId === otherUserId ? otherUser : user;
+    const response = await authenticatedRequest("post", "/api/task", account)
+      .send(task);
     expect(response.status).to.equal(201);
-    return task;
+
+    const tasksResponse = await authenticatedRequest(
+      "get",
+      "/api/tasks/user",
+      account
+    ).query({ userId: account.id });
+    expect(tasksResponse.status).to.equal(200);
+    const createdTask = tasksResponse.body.find(
+      ({ title }) => title === task.title
+    );
+    expect(createdTask, `Expected task "${task.title}" to be persisted`).to.exist;
+    return createdTask;
   };
 
   const getTask = async (id) =>
-    request(app).get("/api/task").query({ id });
+    authenticatedRequest("get", "/api/task").query({ id });
 
   before(async () => {
     db = await open({
       filename: process.env.ACTIVE_DB,
       driver: sqlite3.Database,
     });
-    userId = modules.createId();
-    otherUserId = modules.createId();
-    await insertTestUser(userId);
-    await insertTestUser(otherUserId);
+    user = await createAuthenticatedTestUser();
+    otherUser = await createAuthenticatedTestUser();
+    userId = user.id;
+    otherUserId = otherUser.id;
   });
 
   afterEach(async () => {
@@ -64,15 +70,12 @@ describe("taskRouter", () => {
   });
 
   after(async () => {
-    await db.run("DELETE FROM cmsUser WHERE id IN (?, ?)", userId, otherUserId);
+    await deleteAuthenticatedTestUsers(user, otherUser);
     await db.close();
   });
 
-  it("creates a task without requiring authentication", async () => {
-    const task = taskData();
-    const response = await request(app).post("/api/task").send(task);
-
-    expect(response.status).to.equal(201);
+  it("creates a task with an authenticated session", async () => {
+    const task = await createTask();
     const storedTask = await getTask(task.id);
     expect(storedTask.status).to.equal(200);
     expect(storedTask.body.id).to.equal(task.id);
@@ -82,7 +85,7 @@ describe("taskRouter", () => {
   it("gets all tasks", async () => {
     const task = await createTask();
 
-    const response = await request(app).get("/api/tasks");
+    const response = await authenticatedRequest("get", "/api/tasks");
 
     expect(response.status).to.equal(200);
     expect(response.body.map(({ id }) => id)).to.include(task.id);
@@ -101,8 +104,7 @@ describe("taskRouter", () => {
     const ownedTask = await createTask();
     await createTask({ userId: otherUserId });
 
-    const response = await request(app)
-      .get("/api/tasks/user")
+    const response = await authenticatedRequest("get", "/api/tasks/user")
       .query({ userId });
 
     expect(response.status).to.equal(200);
@@ -113,8 +115,7 @@ describe("taskRouter", () => {
     const doneTask = await createTask({ status: "done" });
     const todoTask = await createTask({ status: "todo" });
 
-    const response = await request(app)
-      .get("/api/tasks/status")
+    const response = await authenticatedRequest("get", "/api/tasks/status")
       .query({ status: "done" });
 
     expect(response.status).to.equal(200);
@@ -131,8 +132,7 @@ describe("taskRouter", () => {
       status: "done",
     });
 
-    const response = await request(app)
-      .get("/api/tasks/user-status")
+    const response = await authenticatedRequest("get", "/api/tasks/user-status")
       .query({ userId, status: "done" });
 
     expect(response.status).to.equal(200);
@@ -154,8 +154,7 @@ describe("taskRouter", () => {
       dueDate: "2999-01-01T00:00:00.000Z",
     });
 
-    const response = await request(app)
-      .get("/api/tasks/overdue")
+    const response = await authenticatedRequest("get", "/api/tasks/overdue")
       .query({ userId });
 
     expect(response.status).to.equal(200);
@@ -168,11 +167,9 @@ describe("taskRouter", () => {
   it("checks task ownership", async () => {
     const task = await createTask();
 
-    const ownerResponse = await request(app)
-      .get("/api/task/owner")
+    const ownerResponse = await authenticatedRequest("get", "/api/task/owner")
       .query({ taskId: task.id, userId });
-    const otherResponse = await request(app)
-      .get("/api/task/owner")
+    const otherResponse = await authenticatedRequest("get", "/api/task/owner")
       .query({ taskId: task.id, userId: otherUserId });
 
     expect(ownerResponse.status).to.equal(200);
@@ -192,8 +189,7 @@ describe("taskRouter", () => {
       position: 3,
     };
 
-    const response = await request(app)
-      .patch("/api/task")
+    const response = await authenticatedRequest("patch", "/api/task")
       .send(updatedTask);
 
     expect(response.status).to.equal(200);
@@ -207,8 +203,7 @@ describe("taskRouter", () => {
   it("updates a task's status", async () => {
     const task = await createTask();
 
-    const response = await request(app)
-      .patch("/api/task/status")
+    const response = await authenticatedRequest("patch", "/api/task/status")
       .send({ id: task.id, status: "done" });
 
     expect(response.status).to.equal(200);
@@ -220,8 +215,7 @@ describe("taskRouter", () => {
   it("updates a task's position", async () => {
     const task = await createTask();
 
-    const response = await request(app)
-      .patch("/api/task/position")
+    const response = await authenticatedRequest("patch", "/api/task/position")
       .send({ id: task.id, position: 5 });
 
     expect(response.status).to.equal(200);
@@ -232,8 +226,7 @@ describe("taskRouter", () => {
   it("deletes a task by ID", async () => {
     const task = await createTask();
 
-    const response = await request(app)
-      .delete("/api/task")
+    const response = await authenticatedRequest("delete", "/api/task")
       .send({ id: task.id });
 
     expect(response.status).to.equal(200);
@@ -245,13 +238,10 @@ describe("taskRouter", () => {
     await createTask();
     const otherTask = await createTask({ userId: otherUserId });
 
-    const response = await request(app)
-      .delete("/api/tasks/user")
+    const response = await authenticatedRequest("delete", "/api/tasks/user")
       .send({ userId });
-
     expect(response.status).to.equal(200);
-    const ownedTasks = await request(app)
-      .get("/api/tasks/user")
+    const ownedTasks = await authenticatedRequest("get", "/api/tasks/user")
       .query({ userId });
     const otherTaskResponse = await getTask(otherTask.id);
 

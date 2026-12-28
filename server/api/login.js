@@ -14,7 +14,7 @@ const login = async (httpRequest) => {
         let emailJS = httpRequest.body.email
         let pass = httpRequest.body.password
         
-console.log(httpRequest.body)
+
         if(!emailJS || !pass){
             return responses.badRequest
         }else{

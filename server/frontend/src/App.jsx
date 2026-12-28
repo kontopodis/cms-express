@@ -29,7 +29,7 @@ export default function App() {
   }
   const getArticles = async () => {
     await ArticleController.GetAllArticles(contextController).then(articles => {
-      console.log(articles)
+  
       setArticles(articles)
     })
   }

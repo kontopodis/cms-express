@@ -21,7 +21,8 @@ import CookieMiddleWare from "./middlewares/cookie.js";
 const app = express();
 // Select database, port, and error-log paths from the requested runtime mode.
   
-    process.env.NODE_ENV = process.argv[2]
+    process.env.NODE_ENV =
+      process.env.NODE_ENV === "test" ? "TEST" : process.argv[2]
     
 
   if(process.env.NODE_ENV === "DEVELOPEMENT"){
@@ -58,7 +59,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 app.use(express.static("server/public"));
 // Mount JSON APIs separately from the server-rendered Pug pages.
-  if(process.env.NODE_ENV === "DEVELOPEMENT"){
+  if(process.env.NODE_ENV === "DEVELOPEMENT" || process.env.NODE_ENV === "TEST"){
     // Only enable rate limiting in production to avoid interfering with testing and development.
 app.use("/api" ,adminRouter);
   }

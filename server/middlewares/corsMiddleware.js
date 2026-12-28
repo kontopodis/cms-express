@@ -20,11 +20,8 @@ const CorsMiddleware = (req, res, next) => {
         res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
         res.setHeader('Access-Control-Allow-Headers', 'content-type , authorization, access-control-allow-origin');
         res.setHeader('Access-Control-Allow-Credentials', 'true');
-        console.log("Within: ",origin, host)
-        console.log(req.headers)
         next();
     } else{
-        console.log(origin, host)
       res.setHeader('Access-Control-Allow-Methods', 'GET');
       res.setHeader('Access-Control-Allow-Headers', 'content-type');
       res.setHeader('Access-Control-Allow-Credentials', 'false');

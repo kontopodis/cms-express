@@ -11,7 +11,7 @@ const makeUpdateTask = (updateTaskById) => {
   return async function updateTask(httpRequest) {
     
     const body = httpRequest.body || {};
-    console.log(body)
+
     if (!body.id || !body.userId || !body.title) {
       return responses.badRequest;
     }
